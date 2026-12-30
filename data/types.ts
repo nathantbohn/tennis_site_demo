@@ -81,6 +81,44 @@ export type PlaceholderImage = {
   alt: string;
 };
 
+/**
+ * A name laid over the area map. Positions are percentages of the image, so
+ * they hold at every size, while the text itself stays a readable size.
+ */
+export type MapLabel = {
+  text: string;
+  x: number;
+  y: number;
+  /**
+   * Degrees clockwise, for a road name that runs along its road. A rotated
+   * name sits just off the line, on the side its capitals point to.
+   */
+  rotate?: number;
+  /** Which end of the text sits on the point. Default: its middle. */
+  anchor?: "start" | "middle" | "end";
+  /** A place (a shop people steer by) is set bolder than a road. */
+  kind?: "road" | "place";
+  /** Leave this one out where the map is drawn small (a phone), with room for fewer names. */
+  wideOnly?: boolean;
+};
+
+/**
+ * The drawn map on the Contact page. scripts/make-map.mjs makes the image
+ * and prints its size and the pin position.
+ */
+export type AreaMap = Reviewable & {
+  /** Path of the image under /public. */
+  image: string;
+  width: number;
+  height: number;
+  /** Where the club is, as percentages of the image. */
+  pin: { x: number; y: number };
+  labels: MapLabel[];
+  /** The credit the map data's licence asks for, and where it points. */
+  credit: string;
+  creditUrl?: string;
+};
+
 export type SiteInfo = Reviewable & {
   name: string;
   /** Short form for tight spaces (header on small phones, OG image). */
@@ -120,6 +158,8 @@ export type SiteInfo = Reviewable & {
     /** Opens turn-by-turn directions to the club. */
     directions: string;
   };
+  /** Optional. Without it the Contact page shows the address and map links only. */
+  areaMap?: AreaMap;
   owner: Reviewable & {
     name: string;
     firstName: string;

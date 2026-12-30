@@ -157,6 +157,19 @@ function validate(): void {
     problems.push("site.hoursLabel is required (the short answer to 'when are you open?')");
   }
 
+  if (site.areaMap) {
+    const { image, width, height, pin, labels } = site.areaMap;
+    const onMap = (n: number) => Number.isFinite(n) && n >= 0 && n <= 100;
+    if (!image.startsWith("/")) problems.push(`site.areaMap.image must be a path under /public (got "${image}")`);
+    if (!(width > 0) || !(height > 0)) problems.push("site.areaMap needs the image's width and height");
+    if (!onMap(pin.x) || !onMap(pin.y)) problems.push("site.areaMap.pin must be percentages from 0 to 100");
+    for (const label of labels) {
+      if (!onMap(label.x) || !onMap(label.y)) {
+        problems.push(`site.areaMap label "${label.text}" must sit at percentages from 0 to 100`);
+      }
+    }
+  }
+
   const pricingIds = new Set(pricing.map((p) => p.id));
   if (pricingIds.size !== pricing.length) problems.push("pricing has a duplicate id");
   for (const s of services) {

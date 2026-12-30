@@ -37,6 +37,52 @@
     "map": "https://www.google.com/maps/search/?api=1&query=2285%20Country%20Club%20Rd%2C%20DeLand%2C%20FL%2032724",
     "directions": "https://www.google.com/maps/dir/?api=1&destination=2285%20Country%20Club%20Rd%2C%20DeLand%2C%20FL%2032724"
   },
+  "areaMap": {
+    "image": "/map.svg",
+    "width": 800,
+    "height": 600,
+    "pin": {
+      "x": 57.7,
+      "y": 38.1
+    },
+    "labels": [
+      {
+        "text": "Country Club Rd",
+        "x": 46.5,
+        "y": 12,
+        "anchor": "end"
+      },
+      {
+        "text": "S Woodland Blvd",
+        "x": 30.4,
+        "y": 69,
+        "rotate": -100
+      },
+      {
+        "text": "Publix",
+        "x": 52.7,
+        "y": 69.2,
+        "kind": "place"
+      },
+      {
+        "text": "Fenway Dr",
+        "x": 42,
+        "y": 52.4,
+        "rotate": -9,
+        "wideOnly": true
+      },
+      {
+        "text": "Orange Camp Rd",
+        "x": 62,
+        "y": 92.6,
+        "rotate": -1,
+        "wideOnly": true
+      }
+    ],
+    "credit": "Map data © OpenStreetMap contributors, Overture Maps Foundation",
+    "creditUrl": "https://www.openstreetmap.org/copyright",
+    "todo": "TODO(fred): the map is drawn from open street data (scripts/make-map.mjs). The pin is on the courts as that data has them, off the Fenway Drive roundabout beside Publix. Tell us if the way in we show is not the one you send people to."
+  },
   "owner": {
     "name": "Fred Schwan",
     "firstName": "Fred",
