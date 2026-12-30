@@ -45,16 +45,20 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
 
         <div>
           <h2 className="text-base font-semibold uppercase tracking-[0.14em] text-lime-300">Hours</h2>
-          <dl className="mt-3 text-base leading-relaxed">
-            {site.hours.map((h) => (
-              <div key={h.label} className="flex justify-between gap-3">
-                <dt>{h.label}</dt>
-                <dd>
-                  {formatTime(h.open)} – {formatTime(h.close)}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          {site.hours.length > 0 ? (
+            <dl className="mt-3 text-base leading-relaxed">
+              {site.hours.map((h) => (
+                <div key={h.label} className="flex justify-between gap-3">
+                  <dt>{h.label}</dt>
+                  <dd>
+                    {formatTime(h.open)} – {formatTime(h.close)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          ) : (
+            <p className="mt-3 text-base leading-relaxed">{site.hoursLabel}</p>
+          )}
           {site.hoursNote ? <p className="mt-2 text-base leading-relaxed text-sage-100/80">{site.hoursNote}</p> : null}
         </div>
 

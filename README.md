@@ -50,10 +50,17 @@ h2 or a price figure. It also reports, per page, the share of characters under
 
 Everything the club might want to change is in `/data`:
 
-- `site.json`: name, tagline, phone, email, address, hours, social links, owner bio, hero copy
+- `site.json`: name, tagline, phone, email, address, hours (or `hoursLabel`
+  for a club that is open by appointment), social links, owner bio, hero copy,
+  facility amenities, membership notes and benefits, and the schedule's season
+  and notes
 - `services.json`: the Services page
-- `pricing.json`: prices, including the ACE PASS (`featured: true`)
-- `schedule.json`: weekly schedule rows (day, start, end, activity, court, notes)
+- `pricing.json`: prices, including the ACE PASS (`featured: true`). Items in
+  the `membership` category are the membership rates: one item per plan and
+  term (`name` "Single", `unit` "3 months"), which the site folds into one
+  table (`lib/pricing.ts`)
+- `schedule.json`: weekly schedule rows (day, start, optional end, activity,
+  court, notes)
 - `posts.json`: the "Latest" section on the home page (three sample posts)
 - `tournaments.json`: upcoming events the application form offers
 

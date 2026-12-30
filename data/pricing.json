@@ -7,65 +7,140 @@
     "unit": "5 visits",
     "visits": 5,
     "featured": true,
-    "description": "Five visits of court time for one flat price. Clinics and private lessons are an extra fee.",
+    "description": "Five visits of court time for one flat price.",
     "details": [
       "Court time only",
-      "Use it any day the club is open"
+      "Clinics and private lessons are extra"
     ],
-    "todo": "TODO(fred): the current site shows the ACE PASS at both $60 and $75 on different pages. $75 is used here. Confirm the price, whether it expires, and whether it can be shared."
+    "todo": "TODO(fred): from the Schedule page of the current site: 'ACE PASS - 5 Visits $75 (court-time only: clinics/private lessons extra fee)'. An earlier note saw $60 somewhere; $75 is what the site shows now. Does it expire, and can it be shared?"
   },
   {
-    "id": "court-time",
-    "name": "Court time",
-    "category": "court",
-    "price": 15,
-    "unit": "per person, per visit",
-    "description": "Walk-in or reserved court time. Lights included.",
-    "todo": "TODO(fred): placeholder price. What does a visit or an hour of court time cost today?"
+    "id": "private-lesson-member",
+    "name": "Private lesson, members",
+    "category": "lesson",
+    "price": 85,
+    "unit": "per hour",
+    "description": "One hour, one-on-one.",
+    "todo": "TODO(fred): from the current site: member rate $85 for a 1-hour private lesson, non-member $95, lesson packages available. Prices we could not find and so do not show: semi-private lessons, clinics, leagues, junior sessions, a single visit of court time, ball machine rental and stringing. Send those and they go in here."
   },
   {
     "id": "private-lesson",
-    "name": "Private lesson",
+    "name": "Private lesson, non-members",
     "category": "lesson",
-    "price": 75,
+    "price": 95,
     "unit": "per hour",
-    "description": "One-on-one with Fred. Court time and balls included.",
-    "todo": "TODO(fred): placeholder price."
+    "description": "Lesson packages are available."
   },
   {
-    "id": "semi-private-lesson",
-    "name": "Semi-private lesson",
-    "category": "lesson",
-    "price": 45,
-    "unit": "per person, per hour",
-    "description": "Two players, one pro. Bring a friend or a doubles partner.",
-    "todo": "TODO(fred): placeholder price."
+    "id": "membership-single-3mo",
+    "name": "Single",
+    "category": "membership",
+    "price": 225,
+    "unit": "3 months",
+    "todo": "TODO(fred): the fifteen membership rates are from 'Membership & Rates Information' on the current site's Services page. Each one is a row here (name = who it covers, unit = how long), and the site lays them out as one table. See membership.todo in site.json for the open question about 2027 rates."
   },
   {
-    "id": "adult-clinic",
-    "name": "Adult clinic",
-    "category": "clinic",
-    "price": 25,
-    "unit": "per person, 90 min",
-    "description": "Drop-in group clinic, grouped by level.",
-    "todo": "TODO(fred): placeholder price and length."
+    "id": "membership-couple-3mo",
+    "name": "Couple",
+    "category": "membership",
+    "price": 325,
+    "unit": "3 months"
   },
   {
-    "id": "junior-clinic",
-    "name": "Junior after-school clinic",
-    "category": "program",
-    "price": 20,
-    "unit": "per session",
-    "description": "Ages 5 to 17, grouped by age and level. Racquets available to borrow.",
-    "todo": "TODO(fred): placeholder price."
+    "id": "membership-family-3mo",
+    "name": "Family",
+    "category": "membership",
+    "price": 350,
+    "unit": "3 months"
   },
   {
-    "id": "junior-camp",
-    "name": "Junior camp",
-    "category": "program",
-    "price": 175,
-    "unit": "per week",
-    "description": "Summer and holiday camps, 9 AM to noon, Monday through Friday.",
-    "todo": "TODO(fred): placeholder price and hours."
+    "id": "membership-senior-3mo",
+    "name": "Senior",
+    "category": "membership",
+    "price": 199,
+    "unit": "3 months",
+    "description": "55 and over"
+  },
+  {
+    "id": "membership-junior-3mo",
+    "name": "Junior",
+    "category": "membership",
+    "price": 150,
+    "unit": "3 months",
+    "description": "18 and under"
+  },
+  {
+    "id": "membership-single-6mo",
+    "name": "Single",
+    "category": "membership",
+    "price": 395,
+    "unit": "6 months"
+  },
+  {
+    "id": "membership-couple-6mo",
+    "name": "Couple",
+    "category": "membership",
+    "price": 575,
+    "unit": "6 months"
+  },
+  {
+    "id": "membership-family-6mo",
+    "name": "Family",
+    "category": "membership",
+    "price": 625,
+    "unit": "6 months"
+  },
+  {
+    "id": "membership-senior-6mo",
+    "name": "Senior",
+    "category": "membership",
+    "price": 375,
+    "unit": "6 months",
+    "description": "55 and over"
+  },
+  {
+    "id": "membership-junior-6mo",
+    "name": "Junior",
+    "category": "membership",
+    "price": 275,
+    "unit": "6 months",
+    "description": "18 and under"
+  },
+  {
+    "id": "membership-single-1yr",
+    "name": "Single",
+    "category": "membership",
+    "price": 725,
+    "unit": "1 year"
+  },
+  {
+    "id": "membership-couple-1yr",
+    "name": "Couple",
+    "category": "membership",
+    "price": 895,
+    "unit": "1 year"
+  },
+  {
+    "id": "membership-family-1yr",
+    "name": "Family",
+    "category": "membership",
+    "price": 1195,
+    "unit": "1 year"
+  },
+  {
+    "id": "membership-senior-1yr",
+    "name": "Senior",
+    "category": "membership",
+    "price": 675,
+    "unit": "1 year",
+    "description": "55 and over"
+  },
+  {
+    "id": "membership-junior-1yr",
+    "name": "Junior",
+    "category": "membership",
+    "price": 375,
+    "unit": "1 year",
+    "description": "18 and under"
   }
 ]

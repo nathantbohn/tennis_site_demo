@@ -1,22 +1,25 @@
 import type { Metadata } from "next";
-import { getPriceItems, getServices, getSite } from "@/lib/content";
+import { getPriceItems, getPricing, getServices, getSite } from "@/lib/content";
 import { resolveCtaHref } from "@/lib/cta";
 import { formatPrice } from "@/lib/format";
+import { membershipTable } from "@/lib/pricing";
 import { ButtonLink } from "@/components/ButtonLink";
 import { Container } from "@/components/Container";
 import { ArrowIcon, CheckIcon } from "@/components/Icons";
+import { MembershipTable } from "@/components/MembershipTable";
 import { Placeholder } from "@/components/Placeholder";
 import { SectionHeading } from "@/components/SectionHeading";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Private lessons, clinics, court time, junior camps, leagues and tournaments on lit courts in DeLand, Florida.",
+    "Private lessons, clinics, leagues, junior programs, memberships and a pro shop on six lit Har-Tru courts in DeLand, Florida.",
   openGraph: { title: "Services", url: "/services" },
 };
 
 export default async function ServicesPage() {
-  const [site, services] = await Promise.all([getSite(), getServices()]);
+  const [site, services, allPricing] = await Promise.all([getSite(), getServices(), getPricing()]);
+  const membership = membershipTable(allPricing);
   const withPricing = await Promise.all(
     services.map(async (service) => ({
       service,
@@ -30,8 +33,8 @@ export default async function ServicesPage() {
         <SectionHeading
           as="h1"
           eyebrow="Services"
-          title="Lessons, clinics and court time"
-          lede={`Everything below is run by ${site.owner.firstName}. If you are not sure where to start, call or text and describe your game; he will point you to the right thing.`}
+          title="Lessons, clinics, leagues and court time"
+          lede={`Everything below is run by ${site.owner.firstName} and his team. If you are not sure where to start, call or text and describe your game; he will point you to the right thing.`}
         />
       </Container>
 
@@ -79,17 +82,22 @@ export default async function ServicesPage() {
                     ))}
                   </ul>
                   {pricing.length > 0 ? (
-                    <ul className="mt-5 flex flex-wrap gap-2" aria-label="Pricing">
+                    <ul
+                      className="mt-5 divide-y divide-slate-500/20 rounded-2xl bg-aqua-100 px-4 ring-1 ring-inset ring-slate-500/30"
+                      aria-label="Pricing"
+                    >
                       {pricing.map((item) => (
                         <li
                           key={item.id}
-                          className="rounded-full bg-aqua-100 px-3 py-1.5 text-base ring-1 ring-inset ring-slate-500/30"
+                          className="flex flex-wrap items-baseline justify-between gap-x-4 py-2.5 text-base"
                         >
-                          <span className="font-medium">{item.name}</span>{" "}
-                          <span className="font-display text-base font-medium text-slate-800">
-                            {formatPrice(item.price)}
-                          </span>{" "}
-                          <span className="text-ink-muted">{item.unit}</span>
+                          <span className="font-medium">{item.name}</span>
+                          <span className="whitespace-nowrap">
+                            <span className="font-display text-xl font-medium text-slate-800">
+                              {formatPrice(item.price)}
+                            </span>{" "}
+                            <span className="text-ink-muted">{item.unit}</span>
+                          </span>
                         </li>
                       ))}
                     </ul>
@@ -108,6 +116,56 @@ export default async function ServicesPage() {
           );
         })}
       </div>
+
+      {membership.rows.length > 0 ? (
+        <section
+          id="membership"
+          aria-labelledby="membership-title"
+          className="scroll-mt-32 bg-sage-100/60 py-14 md:scroll-mt-24 md:py-20"
+        >
+          <Container className="md:grid md:grid-cols-12 md:gap-12">
+            <div className="md:col-span-5">
+              <SectionHeading
+                eyebrow="Membership"
+                id="membership-title"
+                title="Membership rates"
+                lede={`Choose the plan and the term that fit, then call or text ${site.owner.firstName} to join.`}
+              />
+            </div>
+            <div className="mt-8 md:col-span-7 md:mt-0">
+              <MembershipTable table={membership} caption={`Membership rates at ${site.name}`} />
+              {site.membership.notes.map((note) => (
+                <p key={note} className="mt-4 text-base text-ink-muted">
+                  {note}
+                </p>
+              ))}
+              {site.membership.benefits.length > 0 ? (
+                <>
+                  <h3 className="mt-10 text-sm font-semibold uppercase tracking-[0.16em] text-slate-800">
+                    Membership benefits
+                  </h3>
+                  <ul className="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+                    {site.membership.benefits.map((benefit) => (
+                      <li key={benefit} className="flex items-start gap-2.5 text-base">
+                        <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-slate-500" />
+                        {benefit}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
+              <ButtonLink
+                href={resolveCtaHref("text", site, "I'd like to ask about membership.")}
+                className="mt-8 w-full sm:w-auto"
+                size="lg"
+              >
+                Text {site.owner.firstName} about joining
+                <ArrowIcon />
+              </ButtonLink>
+            </div>
+          </Container>
+        </section>
+      ) : null}
     </>
   );
 }

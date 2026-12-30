@@ -31,7 +31,7 @@ export default async function TournamentsPage() {
           title="Play in a tournament"
           lede="The club welcomes players from beginners to advanced. Pick an event, tell us your division, and we will text you to confirm your spot."
         />
-        <SampleNote />
+        <SampleNote>Sample events. Your real tournaments go here.</SampleNote>
         <div className="mt-6">
           <ButtonLink href="#apply" variant="primary" external>
             Skip to the application

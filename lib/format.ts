@@ -47,8 +47,9 @@ export function formatTime(hhmm: string, { withMeridiem = true } = {}): string {
   return withMeridiem ? `${base} ${meridiem}` : base;
 }
 
-/** "08:00","09:30" → "8–9:30 AM"; "11:00","13:00" → "11 AM–1 PM". */
-export function formatTimeRange(start: string, end: string): string {
+/** "08:00","09:30" → "8–9:30 AM"; "11:00","13:00" → "11 AM–1 PM"; no end → "8 AM". */
+export function formatTimeRange(start: string, end?: string): string {
+  if (!end) return formatTime(start);
   const sameMeridiem = parseClock(start).meridiem === parseClock(end).meridiem;
   return sameMeridiem
     ? `${formatTime(start, { withMeridiem: false })}–${formatTime(end)}`
@@ -126,4 +127,17 @@ export function formatPrice(amount: number): string {
     currency: "USD",
     maximumFractionDigits: 0,
   }).format(amount);
+}
+
+/** ["a"] → "a"; ["a","b"] → "a and b"; ["a","b","c"] → "a, b and c". */
+export function formatList(items: string[], word: "and" | "or" = "and"): string {
+  if (items.length <= 1) return items.join("");
+  return `${items.slice(0, -1).join(", ")} ${word} ${items[items.length - 1]}`;
+}
+
+const COUNT_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
+
+/** 6 → "Six", for the start of a phrase. Anything past ten stays a numeral. */
+export function formatCount(n: number): string {
+  return COUNT_WORDS[n] ?? String(n);
 }

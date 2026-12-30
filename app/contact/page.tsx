@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { getSite } from "@/lib/content";
-import { formatTime } from "@/lib/format";
+import { getPricing, getSite } from "@/lib/content";
+import { formatCount, formatList, formatPrice, formatTime } from "@/lib/format";
 import { formatPhone, mailtoHref, smsHref, telHref } from "@/lib/phone";
 import { socialLinkLabel } from "@/lib/social";
 import { ButtonLink } from "@/components/ButtonLink";
@@ -21,9 +21,17 @@ const actionClass =
   "flex min-h-20 items-center gap-4 rounded-2xl bg-white px-5 py-4 text-left ring-1 ring-inset ring-slate-500/30 transition-colors hover:bg-sage-100";
 
 export default async function ContactPage() {
-  const site = await getSite();
-  const { address, owner } = site;
+  const [site, pricing] = await Promise.all([getSite(), getPricing()]);
+  const { address, owner, facility } = site;
   const hours = site.hours[0];
+  const pass = pricing.find((item) => item.featured);
+  // What a first-time visitor needs to know before booking, straight from the data.
+  const bookFacts = [
+    facility.courtCount && facility.surface
+      ? `${formatCount(facility.courtCount)} ${facility.surface} courts${facility.lit ? ", lit for evening play" : ""}`
+      : null,
+    pass ? `${pass.name}: ${pass.unit} of court time for ${formatPrice(pass.price)}` : null,
+  ].filter((line): line is string => line !== null);
   const bookText = `Hi ${owner.firstName}, I'd like to book a court on ___ at ___.`;
 
   return (
@@ -33,7 +41,7 @@ export default async function ContactPage() {
           as="h1"
           eyebrow="About & contact"
           title="Come see the courts"
-          lede={`${owner.firstName} answers the phone himself. Call, text or email, or just stop by: we are ${address.landmark ? address.landmark.charAt(0).toLowerCase() + address.landmark.slice(1) : `at ${address.street}`}.`}
+          lede={`${owner.firstName} answers the phone himself. Call, text or email to set up a visit. We are ${address.landmark ? address.landmark.charAt(0).toLowerCase() + address.landmark.slice(1) : `at ${address.street}`}.`}
         />
 
         <div className="mt-10 grid gap-3 sm:grid-cols-2">
@@ -116,7 +124,7 @@ export default async function ContactPage() {
 
           <h2 className="mt-8 text-sm font-semibold uppercase tracking-[0.16em] text-slate-800">When</h2>
           <p className="mt-2 text-2xl font-semibold leading-snug text-slate-800">
-            {hours.label}, {formatTime(hours.open)} – {formatTime(hours.close)}
+            {hours ? `${hours.label}, ${formatTime(hours.open)} – ${formatTime(hours.close)}` : site.hoursLabel}
           </p>
           {site.hoursNote ? <p className="mt-2 leading-relaxed text-ink-muted">{site.hoursNote}</p> : null}
 
@@ -152,14 +160,11 @@ export default async function ContactPage() {
               Reserve by phone or text
             </h2>
             <p className="mt-4 leading-relaxed text-sage-100">
-              Tell {owner.firstName} the day and time you want and how many players. He confirms by
-              text. Same-day courts are usually available; evenings under the lights go first.
+              Court time is by appointment. Tell {owner.firstName} the day and time you want and how
+              many players, and he will set it up.
             </p>
             <ul className="mt-5 space-y-2 text-base text-sage-100">
-              {[
-                "Courts lit for evening play",
-                "Hourly reservations, walk-ins when a court is free",
-              ].map((line) => (
+              {bookFacts.map((line) => (
                 <li key={line} className="flex items-start gap-2.5">
                   <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-lime-500" />
                   {line}
@@ -188,7 +193,7 @@ export default async function ContactPage() {
         <div className="grid gap-10 md:grid-cols-12 md:gap-12">
           <div className="md:col-span-5">
             <Placeholder
-              image={{ variant: "clubhouse", alt: `The vintage clubhouse at ${site.name}, porch lights on at dusk` }}
+              image={{ variant: "clubhouse", alt: `The clubhouse at ${site.name}, with the courts beside it` }}
               className="aspect-[4/5] rounded-[2rem]"
             />
           </div>
@@ -196,7 +201,7 @@ export default async function ContactPage() {
             <SectionHeading
               eyebrow="About the club"
               id="about-heading"
-              title="A vintage clubhouse, back in action"
+              title={facility.headline ?? `About ${site.name}`}
               lede={site.description}
             />
             <h3 className="mt-10 text-2xl font-semibold text-slate-800">{owner.name}</h3>
@@ -208,13 +213,17 @@ export default async function ContactPage() {
                 <p key={para}>{para}</p>
               ))}
             </div>
-            <ul className="mt-8 flex flex-wrap gap-2" aria-label="Facility highlights">
-              {site.facility.highlights.map((h) => (
-                <li
-                  key={h}
-                  className="rounded-full bg-aqua-100 px-3 py-1.5 text-base font-medium leading-snug text-slate-800 ring-1 ring-inset ring-slate-500/20"
-                >
-                  {h}
+            {owner.affiliations && owner.affiliations.length > 0 ? (
+              <p className="mt-4 text-base text-ink-muted">
+                <span className="font-semibold text-ink">Affiliations:</span> {formatList(owner.affiliations)}
+              </p>
+            ) : null}
+            <h3 className="mt-10 text-sm font-semibold uppercase tracking-[0.16em] text-slate-800">At the club</h3>
+            <ul className="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-2">
+              {(facility.amenities ?? facility.highlights).map((line) => (
+                <li key={line} className="flex items-start gap-2.5 text-base">
+                  <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-slate-500" />
+                  {line}
                 </li>
               ))}
             </ul>

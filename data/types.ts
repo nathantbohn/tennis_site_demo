@@ -102,7 +102,14 @@ export type SiteInfo = Reviewable & {
   phoneAcceptsSms: boolean;
   email: string;
   address: Address;
+  /**
+   * Posted opening hours, when the club has them. May be empty: this club is
+   * open by appointment, so `hoursLabel` carries the answer instead and no
+   * clock times are shown anywhere.
+   */
   hours: HoursEntry[];
+  /** The short answer to "when are you open?", e.g. "Every day, by appointment". */
+  hoursLabel: string;
   hoursNote?: string;
   social: SocialLink[];
   links: {
@@ -113,24 +120,39 @@ export type SiteInfo = Reviewable & {
     /** Opens turn-by-turn directions to the club. */
     directions: string;
   };
-  owner: {
+  owner: Reviewable & {
     name: string;
     firstName: string;
     title: string;
     credentials: string;
+    /** Governing bodies the pro belongs to, e.g. "USPTA". */
+    affiliations?: string[];
+    /** Paragraphs. The first one also introduces the pro on the home page. */
     bio: string[];
   };
-  /**
-   * Court count and surface are unverified — earlier content here was
-   * pulled from search results for a different DeLand-area tennis venue,
-   * so both are optional until confirmed (see the `todo` field below).
-   * Don't render a specific count or surface anywhere without one.
-   */
   facility: Reviewable & {
     courtCount?: number;
     surface?: string;
     lit: boolean;
+    /** Heading of the About section, e.g. "Six clay courts and a new clubhouse". */
+    headline?: string;
+    /** Two or three short phrases shown as chips. */
     highlights: string[];
+    /** The fuller list of what is on site, shown on the About section. */
+    amenities?: string[];
+  };
+  /** What membership includes. The rates themselves are price items (category "membership"). */
+  membership: Reviewable & {
+    /** Short notes shown under the rates table, e.g. "Payment plans are available." */
+    notes: string[];
+    benefits: string[];
+  };
+  /** Framing for the weekly schedule page. The rows are in schedule.json. */
+  schedule: Reviewable & {
+    /** The season the rows are for, e.g. "Fall 2026". Shown above the schedule. */
+    season?: string;
+    /** How sessions run, shown under the heading. */
+    notes: string[];
   };
 };
 
@@ -154,7 +176,13 @@ export type Service = Reviewable & {
   image: PlaceholderImage;
 };
 
-export type PricingCategory = "pass" | "court" | "lesson" | "clinic" | "program";
+/**
+ * "membership" items are the membership rates: `name` is who the rate covers
+ * ("Single", "Family"), `unit` is the term ("3 months") and `description` is
+ * an optional qualifier ("55 and over"). The site lays them out as one table
+ * (see lib/pricing.ts).
+ */
+export type PricingCategory = "pass" | "court" | "lesson" | "clinic" | "program" | "membership";
 
 export type PriceItem = Reviewable & {
   id: string;
@@ -164,7 +192,7 @@ export type PriceItem = Reviewable & {
   price: number;
   /** e.g. "5 visits", "per hour", "per person". */
   unit: string;
-  description: string;
+  description?: string;
   details?: string[];
   /** Featured items get the big treatment (ACE PASS). */
   featured?: boolean;
@@ -178,10 +206,11 @@ export type ScheduleEntry = Reviewable & {
   id: string;
   day: DayOfWeek;
   start: LocalTime;
-  end: LocalTime;
+  /** Optional: leagues and drop-in play are published with a start time only. */
+  end?: LocalTime;
   activity: string;
   /**
-   * Optional. Court assignments aren't confirmed, so the sample schedule
+   * Optional. The club's flyer does not assign courts, so the schedule
    * leaves this out; the Court column (and the court line on phones)
    * only renders when an entry has one.
    */

@@ -35,7 +35,7 @@ function fromEntry(entry: ScheduleEntry): FormValues {
   return {
     day: entry.day,
     start: entry.start,
-    end: entry.end,
+    end: entry.end ?? "",
     activity: entry.activity,
     court: entry.court ?? "",
     kind: entry.kind,
@@ -45,7 +45,8 @@ function fromEntry(entry: ScheduleEntry): FormValues {
 
 function validate(values: FormValues): string | null {
   if (!values.activity.trim()) return "Enter what this session is.";
-  if (values.start >= values.end) return "End time must be after the start time.";
+  if (!values.start) return "Enter a start time.";
+  if (values.end && values.start >= values.end) return "End time must be after the start time.";
   return null;
 }
 
@@ -132,7 +133,7 @@ function RowForm({
         </div>
         <div>
           <label htmlFor={`${uid}-end`} className={adminLabelClass}>
-            End
+            End (optional)
           </label>
           <input
             id={`${uid}-end`}
@@ -230,6 +231,7 @@ export function ScheduleEditor() {
           onSubmit={(values) => {
             addScheduleEntry({
               ...values,
+              end: values.end || undefined,
               court: values.court.trim() || undefined,
               notes: values.notes.trim() || undefined,
             });
@@ -257,6 +259,7 @@ export function ScheduleEditor() {
                   onSubmit={(values) => {
                     updateScheduleEntry(entry.id, {
                       ...values,
+                      end: values.end || undefined,
                       court: values.court.trim() || undefined,
                       notes: values.notes.trim() || undefined,
                     });

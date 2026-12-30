@@ -11,7 +11,11 @@ const value = "mt-1 block text-base font-medium leading-snug text-white";
 const valueEmail = "mt-1 block whitespace-nowrap text-base font-medium leading-snug text-white";
 const link = `${cell} transition-colors hover:bg-slate-900`;
 
-/** Four things a phone visitor wants in the first scroll: call, find, hours, email. */
+/**
+ * Four things a phone visitor wants in the first scroll: call, find, hours,
+ * email. A club with posted hours shows them; one that is open by
+ * appointment shows `hoursLabel` instead.
+ */
 export function ContactStrip({ site }: { site: SiteInfo }) {
   const hours = site.hours[0];
   return (
@@ -53,10 +57,16 @@ export function ContactStrip({ site }: { site: SiteInfo }) {
           <span>
             <span className={label}>Open</span>
             <span className={value}>
-              {hours.label}
-              <span className="block font-normal text-sage-100/80">
-                {formatTime(hours.open)} – {formatTime(hours.close)}
-              </span>
+              {hours ? (
+                <>
+                  {hours.label}
+                  <span className="block font-normal text-sage-100/80">
+                    {formatTime(hours.open)} – {formatTime(hours.close)}
+                  </span>
+                </>
+              ) : (
+                site.hoursLabel
+              )}
             </span>
           </span>
         </div>

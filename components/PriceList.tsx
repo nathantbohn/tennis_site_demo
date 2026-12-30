@@ -44,7 +44,9 @@ export function PriceList({ items }: { items: PriceItem[] }) {
                       <span className="ml-1.5 text-base text-ink-muted">{item.unit}</span>
                     </span>
                   </p>
-                  <p className="mt-1 text-base leading-relaxed text-ink-muted">{item.description}</p>
+                  {item.description ? (
+                    <p className="mt-1 text-base leading-relaxed text-ink-muted">{item.description}</p>
+                  ) : null}
                 </li>
               ))}
             </ul>
