@@ -3,11 +3,11 @@ import { getPricing, getSite } from "@/lib/content";
 import { formatCount, formatList, formatTime } from "@/lib/format";
 import { formatPhone, mailtoHref, smsHref, telHref } from "@/lib/phone";
 import { socialLinkLabel } from "@/lib/social";
+import { AreaMap } from "@/components/AreaMap";
 import { ButtonLink } from "@/components/ButtonLink";
 import { Container } from "@/components/Container";
 import { EmailText } from "@/components/EmailText";
 import { CheckIcon, ExternalIcon, MailIcon, MessageIcon, PhoneIcon, PinIcon } from "@/components/Icons";
-import { Placeholder } from "@/components/Placeholder";
 import { LivePassFact } from "@/components/preview/live";
 import { SectionHeading } from "@/components/SectionHeading";
 
@@ -85,25 +85,16 @@ export default async function ContactPage() {
       {/* Where and when */}
       <Container className="mt-14 grid gap-10 md:mt-20 md:grid-cols-12 md:gap-12">
         <div className="md:col-span-7">
-          <a
-            href={site.links.map}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block rounded-[2rem] shadow-lift"
-            aria-label={`Open ${site.name} in Google Maps`}
-          >
-            <Placeholder
-              image={{
-                variant: "map",
-                alt: `Map showing ${site.name} at ${address.street}, ${address.city}`,
-              }}
-              className="aspect-[4/3] rounded-[2rem]"
-              note="Map to come · tap to open Google Maps"
-            />
-          </a>
+          <AreaMap site={site} />
           <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <ButtonLink href={site.links.map} variant="secondary" external>
-              Open in Google Maps
+            {site.areaMap ? null : (
+              <ButtonLink href={site.links.map} variant="secondary" external>
+                Open in Google Maps
+                <ExternalIcon />
+              </ButtonLink>
+            )}
+            <ButtonLink href={site.links.directions} variant={site.areaMap ? "secondary" : "quiet"} external>
+              Get directions
               <ExternalIcon />
             </ButtonLink>
             <ButtonLink href={site.links.googleBusiness} variant="quiet" external>
@@ -191,24 +182,28 @@ export default async function ContactPage() {
         </section>
       </Container>
 
-      {/* About */}
+      {/* About: the club on the left, the pro on the right. */}
       <Container className="mt-16 md:mt-24" as="section" aria-labelledby="about-heading">
         <div id="about" />
         <div className="grid gap-10 md:grid-cols-12 md:gap-12">
           <div className="md:col-span-5">
-            <Placeholder
-              image={{ variant: "clubhouse", alt: `The clubhouse at ${site.name}, with the courts beside it` }}
-              className="aspect-[4/5] rounded-[2rem]"
-            />
-          </div>
-          <div className="md:col-span-7">
             <SectionHeading
               eyebrow="About the club"
               id="about-heading"
               title={facility.headline ?? `About ${site.name}`}
-              lede={site.description}
             />
-            <h3 className="mt-10 text-2xl font-semibold text-slate-800">{owner.name}</h3>
+            <h3 className="mt-8 text-sm font-semibold uppercase tracking-[0.16em] text-slate-800">At the club</h3>
+            <ul className="mt-3 space-y-2">
+              {(facility.amenities ?? facility.highlights).map((line) => (
+                <li key={line} className="flex items-start gap-2.5 text-base">
+                  <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-slate-500" />
+                  {line}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="border-t border-slate-500/20 pt-10 md:col-span-7 md:border-l md:border-t-0 md:pl-12 md:pt-0">
+            <h3 className="text-2xl font-semibold text-slate-800">{owner.name}</h3>
             <p className="mt-1 text-base font-medium text-slate-800">
               {owner.title} · {owner.credentials}
             </p>
@@ -222,15 +217,6 @@ export default async function ContactPage() {
                 <span className="font-semibold text-ink">Affiliations:</span> {formatList(owner.affiliations)}
               </p>
             ) : null}
-            <h3 className="mt-10 text-sm font-semibold uppercase tracking-[0.16em] text-slate-800">At the club</h3>
-            <ul className="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-2">
-              {(facility.amenities ?? facility.highlights).map((line) => (
-                <li key={line} className="flex items-start gap-2.5 text-base">
-                  <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-slate-500" />
-                  {line}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </Container>

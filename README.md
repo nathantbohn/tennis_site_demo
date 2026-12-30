@@ -52,8 +52,8 @@ Everything the club might want to change is in `/data`:
 
 - `site.json`: name, tagline, phone, email, address, hours (or `hoursLabel`
   for a club that is open by appointment), social links, owner bio, hero copy,
-  facility amenities, membership notes and benefits, and the schedule's season
-  and notes
+  facility amenities, membership notes and benefits, the schedule's season
+  and notes, and the area map's pin and labels (`areaMap`, see "The area map")
 - `services.json`: the Services page
 - `pricing.json`: prices, including the ACE PASS (`featured: true`). Items in
   the `membership` category are the membership rates: one item per plan and
@@ -76,6 +76,35 @@ Conventions:
 
 Photos are stand-ins for now: the `Placeholder` component draws a solid or
 gradient block, and each block's `alt` text describes the shot to take later.
+
+## The area map
+
+The map on the Contact page is a drawing, `public/map.svg`, with the road and
+place names laid over it as text (`components/AreaMap.tsx`). It is not an
+embedded Google map: it loads with the page, never traps a finger that is
+scrolling, and asks nothing of a third party. The whole map links to Google
+Maps.
+
+`scripts/make-map.mjs` draws it from [Overture Maps](https://overturemaps.org)
+data, which is built on OpenStreetMap. To make one for another club:
+
+```bash
+pip install overturemaps
+for t in segment building land_use land water infrastructure; do
+  overturemaps download --bbox=WEST,SOUTH,EAST,NORTH -f geojson --type=$t -o mapdata/$t.geojson
+done
+node scripts/make-map.mjs --data mapdata --center LON,LAT --width 1150 --names
+```
+
+The script prints the image size, where the club sits, and where each named
+road runs. Copy the pin into `areaMap` in `data/site.json` and add a label for
+each name worth showing: `x` and `y` are percentages of the image, `rotate`
+turns a road name along its road, and `wideOnly` keeps a name off the small
+map a phone gets. Keep `credit`: the data's licence (ODbL) asks for it. A club
+with no `areaMap` gets the address and the map links without a picture.
+
+This club's map is centred on -81.29684428,28.98839895 with
+`--width 1150 --shift -60,-70 --service-near 60`.
 
 ## Brand
 
