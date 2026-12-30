@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { DM_Sans, Fraunces } from "next/font/google";
 import { getSite } from "@/lib/content";
-import { getSiteUrl } from "@/lib/site-url";
+import { getSiteUrl, isLiveSite } from "@/lib/site-url";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { JsonLd } from "@/components/JsonLd";
@@ -39,7 +39,9 @@ export async function generateMetadata(): Promise<Metadata> {
       url: "/",
     },
     twitter: { card: "summary_large_image" },
-    robots: { index: true, follow: true },
+    // Only the club's own domain is indexable. A demo or preview deployment
+    // carries sample content under the club's name, so it says "noindex".
+    robots: isLiveSite(site) ? { index: true, follow: true } : { index: false, follow: false },
   };
 }
 
