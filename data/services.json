@@ -8,11 +8,7 @@
       "Every lesson is built around the student. New players start with the fundamentals: racquet skills, where to stand and which shot to choose. Then come game-situation drills and match strategy.",
       "Fred has taught for more than 35 years, from first-time players to USTA national competitors. Bring a friend and split a semi-private lesson, or ask about lesson packages."
     ],
-    "includes": [
-      "One-hour private lessons",
-      "Semi-private lessons",
-      "Lesson packages available"
-    ],
+    "includes": [],
     "pricingIds": [
       "private-lesson-member",
       "private-lesson"
@@ -33,12 +29,11 @@
     "tagline": "One hour, grouped by level.",
     "audience": "Adults from beginner to advanced, and teams.",
     "description": [
-      "Adult clinics run for an hour, three times a week, split by level: up to 3.5, and 3.5 and up. Skills, drills and cardio clinics welcome every level.",
-      "Have a group? Any six players can start a new clinic. USTA and GVTL teams can book team practice and coaching."
+      "Adult clinics run for an hour, three times a week, split by level: up to 3.5, and 3.5 and up."
     ],
     "includes": [
-      "Adult clinics by level, three times a week",
-      "Skills, drills and cardio clinics",
+      "Skills, drills and cardio clinics, open to every level",
+      "Any six players can start a new clinic",
       "Team practice and coaching for USTA and GVTL teams"
     ],
     "pricingIds": [],
@@ -58,13 +53,13 @@
     "tagline": "No partner needed.",
     "audience": "Adults at every level, social or competitive.",
     "description": [
-      "Adult doubles leagues run in eight-week sessions, mornings and evenings, grouped by level. You do not need a partner to sign up. There is a men's singles league too.",
-      "Prefer something looser? Organized drop-in play runs most mornings and three evenings a week. Seniors have their own social leagues, with Tea and Tennis days, and the calendar fills out with Grand Slam events and member socials."
+      "Adult doubles leagues run in eight-week sessions, mornings and evenings, grouped by level. You do not need a partner to sign up."
     ],
     "includes": [
-      "Eight-week doubles leagues, mornings and evenings",
-      "Organized drop-in play most days",
-      "Senior social leagues with Tea and Tennis days"
+      "A men's singles league",
+      "Organized drop-in play most mornings and three evenings a week",
+      "Senior social leagues, with Tea and Tennis days",
+      "Grand Slam events and member socials"
     ],
     "pricingIds": [],
     "cta": {
@@ -81,16 +76,33 @@
     "id": "juniors",
     "name": "Junior programs",
     "tagline": "Ages 3 to 17, in four groups.",
-    "audience": "Ages 3 to 17, grouped by age and level.",
     "description": [
-      "Juniors move up through four groups as they grow: Minions for ages 3 to 5, Munchkins for 5 to 7, Future Stars for 8 to 13 and Players Club for 13 to 17. Sessions run five weeks at a time.",
-      "There is a junior doubles league for ages 12 to 17, plus after-school and school-break programs, with Saturday mini camps to be announced. Members can book birthday tennis parties, too."
+      "Juniors move up through the groups as they grow. Sessions run five weeks at a time."
+    ],
+    "options": [
+      {
+        "name": "Minions",
+        "detail": "Ages 3 to 5"
+      },
+      {
+        "name": "Munchkins",
+        "detail": "Ages 5 to 7"
+      },
+      {
+        "name": "Future Stars",
+        "detail": "Ages 8 to 13"
+      },
+      {
+        "name": "Players Club",
+        "detail": "Ages 13 to 17"
+      }
     ],
     "includes": [
-      "Five-week sessions for every age group",
       "Junior doubles league, ages 12 to 17",
       "After-school and school-break programs",
-      "USPTA Little Tennis for the youngest players"
+      "Saturday mini camps, to be announced",
+      "USPTA Little Tennis for the youngest players",
+      "Birthday tennis parties for members"
     ],
     "pricingIds": [],
     "cta": {
@@ -112,11 +124,7 @@
       "Play on six lit Har-Tru courts, then cool off in the clubhouse lounge or on the patio observation deck. Call or text Fred to set a time.",
       "Members join for three months, six months or a year. Not ready to join? The ACE PASS covers five visits of court time for one flat price."
     ],
-    "includes": [
-      "Memberships for singles, couples, families, seniors and juniors",
-      "ACE PASS: five visits of court time",
-      "A player search network to find a game"
-    ],
+    "includes": [],
     "pricingIds": [
       "ace-pass"
     ],
@@ -134,16 +142,24 @@
     "id": "pro-shop",
     "name": "Pro shop, stringing and ball machine",
     "tagline": "Racquets restrung in 24 hours.",
-    "audience": "Players who need gear, a restring or extra reps.",
     "description": [
-      "The clubhouse has a full tennis and golf pro shop, and racquets left for stringing are ready within 24 hours.",
-      "Want more reps between lessons? Rent the ball machine and groove one shot at your own pace."
+      "The pro shop is in the clubhouse. Want more reps between lessons? Rent the ball machine and groove one shot at your own pace."
     ],
-    "includes": [
-      "24-hour stringing service",
-      "Full tennis and golf pro shop",
-      "Ball machine rental"
+    "options": [
+      {
+        "name": "Stringing",
+        "detail": "24-hour service"
+      },
+      {
+        "name": "Pro shop",
+        "detail": "Tennis and golf gear"
+      },
+      {
+        "name": "Ball machine",
+        "detail": "Available to rent"
+      }
     ],
+    "includes": [],
     "pricingIds": [],
     "cta": {
       "label": "Text Fred about stringing",

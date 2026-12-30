@@ -5,8 +5,8 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { Container } from "@/components/Container";
 import { ArrowIcon, CheckIcon } from "@/components/Icons";
 import { LiveMembershipTable, LiveServicePrices } from "@/components/preview/live";
-import { Placeholder } from "@/components/Placeholder";
 import { SectionHeading } from "@/components/SectionHeading";
+import { ServiceOptions } from "@/components/ServiceOptions";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -14,6 +14,9 @@ export const metadata: Metadata = {
     "Private lessons, clinics, leagues, junior programs, memberships and a pro shop on six lit Har-Tru courts in DeLand, Florida.",
   openGraph: { title: "Services", url: "/services" },
 };
+
+/** `cta.action` values that reach the club directly; anything else is a link to a page. */
+const CONTACT_ACTIONS = ["call", "text", "email"];
 
 export default async function ServicesPage() {
   const [site, services, allPricing] = await Promise.all([getSite(), getServices(), getPricing()]);
@@ -36,25 +39,28 @@ export default async function ServicesPage() {
         />
       </Container>
 
-      <div className="mt-8 divide-y divide-slate-500/20">
+      {/*
+        One frame for every service: its number, name and one-liner on the
+        left, what it has to say on the right. The right side is built from
+        whatever the service carries (a table of options, paragraphs, a
+        list, prices), so the six sections do not repeat one mould. No
+        picture slots: until there are photos, a drawing per section is
+        filler.
+      */}
+      <div className="mt-8 divide-y divide-slate-500/20 border-t border-slate-500/20">
         {withPricing.map(({ service, pricing }, i) => {
-          const flip = i % 2 === 1;
           const ctaContext = `I'm interested in ${service.name.toLowerCase()}.`;
+          // A button that reaches the club is the main one; a link to another page is quieter.
+          const reachesClub = CONTACT_ACTIONS.includes(service.cta.action);
           return (
             <section
               key={service.id}
               id={service.id}
               aria-labelledby={`${service.id}-title`}
-              className="py-12 md:py-16"
+              className="py-10 lg:py-16"
             >
-              <Container className="grid gap-8 md:grid-cols-12 md:items-center md:gap-12">
-                <div className={`md:col-span-5 ${flip ? "md:order-2" : ""}`}>
-                  <Placeholder
-                    image={service.image}
-                    className={`aspect-[4/3] ${flip ? "rounded-[2rem] rounded-tl-md" : "rounded-[2rem] rounded-br-md"}`}
-                  />
-                </div>
-                <div className={`md:col-span-7 ${flip ? "md:order-1" : ""}`}>
+              <Container className="lg:grid lg:grid-cols-12 lg:gap-x-12">
+                <div className="lg:col-span-5">
                   <p className="text-lg font-semibold text-slate-800">{String(i + 1).padStart(2, "0")}</p>
                   <h2
                     id={`${service.id}-title`}
@@ -63,26 +69,36 @@ export default async function ServicesPage() {
                     {service.name}
                   </h2>
                   <p className="mt-2 text-xl font-semibold text-slate-800">{service.tagline}</p>
-                  <p className="mt-4 text-base font-medium text-ink-muted">
-                    <span className="font-semibold text-ink">For:</span> {service.audience}
-                  </p>
-                  <div className="mt-4 space-y-3 leading-relaxed">
-                    {service.description.map((para) => (
-                      <p key={para}>{para}</p>
-                    ))}
-                  </div>
-                  <ul className="mt-5 space-y-2">
-                    {service.includes.map((line) => (
-                      <li key={line} className="flex items-start gap-2.5 text-base">
-                        <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-slate-500" />
-                        {line}
-                      </li>
-                    ))}
-                  </ul>
+                  {service.audience ? (
+                    <p className="mt-3 max-w-2xl text-base font-medium text-ink-muted">
+                      <span className="font-semibold text-ink">For:</span> {service.audience}
+                    </p>
+                  ) : null}
+                </div>
+                <div className="mt-6 flex max-w-2xl flex-col gap-5 lg:col-span-7 lg:mt-0 lg:pt-9">
+                  {service.options?.length ? <ServiceOptions options={service.options} /> : null}
+                  {service.description.length > 0 ? (
+                    <div className="space-y-3 leading-relaxed">
+                      {service.description.map((para) => (
+                        <p key={para}>{para}</p>
+                      ))}
+                    </div>
+                  ) : null}
+                  {service.includes.length > 0 ? (
+                    <ul className="space-y-2">
+                      {service.includes.map((line) => (
+                        <li key={line} className="flex items-start gap-2.5 text-base">
+                          <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-slate-500" />
+                          {line}
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
                   <LiveServicePrices ids={service.pricingIds} items={pricing} />
                   <ButtonLink
                     href={resolveCtaHref(service.cta.action, site, ctaContext)}
-                    className="mt-7 w-full sm:w-auto"
+                    variant={reachesClub ? "primary" : "quiet"}
+                    className="mt-2 sm:self-start"
                     size="lg"
                   >
                     {service.cta.label}
@@ -96,10 +112,11 @@ export default async function ServicesPage() {
       </div>
 
       {membershipRates.length > 0 ? (
+        // The negative margin cancels the footer's top margin, so the band runs straight into the footer.
         <section
           id="membership"
           aria-labelledby="membership-title"
-          className="bg-sage-100/60 py-14 md:py-20"
+          className="-mb-20 bg-sage-100/60 py-14 md:py-20"
         >
           <Container className="md:grid md:grid-cols-12 md:gap-12">
             <div className="md:col-span-5">
