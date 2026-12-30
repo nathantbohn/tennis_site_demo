@@ -69,12 +69,13 @@ export type SocialLink = Reviewable & {
   url: string;
 };
 
-export type PlaceholderVariant = "court" | "dusk" | "grass" | "clubhouse" | "ball" | "map";
+export type PlaceholderVariant = "court" | "dusk" | "grass" | "clubhouse" | "ball";
 
 /**
- * Phase 1 stands in for photography with gradient blocks. The `alt` text
- * describes the photo that will eventually go there so the shoot list writes
- * itself and screen readers get something meaningful now.
+ * Phase 1 has no photography: where a photo will go, the site draws a court
+ * in its own colours. `alt` describes the photo that is planned for the slot,
+ * so the shoot list writes itself. It is not read out while the slot holds a
+ * drawing, and becomes the photo's alt text once there is one.
  */
 export type PlaceholderImage = {
   variant: PlaceholderVariant;
@@ -176,7 +177,7 @@ export type SiteInfo = Reviewable & {
     lit: boolean;
     /** Heading of the About section, e.g. "Six clay courts and a new clubhouse". */
     headline?: string;
-    /** Two or three short phrases shown as chips. */
+    /** Two or three short phrases about the club. The About section lists them when there is no `amenities` list. */
     highlights: string[];
     /** The fuller list of what is on site, shown on the About section. */
     amenities?: string[];

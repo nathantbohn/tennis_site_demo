@@ -74,8 +74,11 @@ Conventions:
 - `lib/content.ts` validates the JSON when the app starts or builds, so a bad
   day name, time or pricing reference fails the build with a readable message.
 
-Photos are stand-ins for now: the `Placeholder` component draws a solid or
-gradient block, and each block's `alt` text describes the shot to take later.
+Photos are stand-ins for now: the `Placeholder` component draws a court in the
+club's colours, and each image's `alt` text in the data describes the photo to
+take later. The drawing is decoration, so it is hidden from screen readers and
+nothing on the page says a photo is missing. Pass `note` to label a slot while
+reviewing a page.
 
 ## The area map
 

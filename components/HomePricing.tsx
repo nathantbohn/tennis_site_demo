@@ -24,9 +24,8 @@ export function HomePricing({ pricing, club }: { pricing: PriceItem[]; club: Hom
   const pass = pricing.find((item) => item.featured);
   const others = nonMembershipItems(pricing).filter((item) => item !== pass);
   const membership = membershipTable(pricing);
-  const lede = pass
-    ? `Join for a season or a year, or start with the ${pass.name}: ${pass.unit} of court time for one flat price.`
-    : "Join for a season or a year.";
+  // The pass card below says what the pass is; the lede only points at it.
+  const lede = pass ? `Join for a season or a year, or start with the ${pass.name}.` : "Join for a season or a year.";
 
   return (
     <Container className="md:grid md:grid-cols-12 md:gap-12">

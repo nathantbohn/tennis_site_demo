@@ -7,7 +7,6 @@ const variantClass: Record<PlaceholderImage["variant"], string> = {
   grass: "ph-grass",
   clubhouse: "ph-clubhouse",
   ball: "ph-ball",
-  map: "ph-map",
 };
 
 const linesOpacity: Record<PlaceholderImage["variant"], string> = {
@@ -16,48 +15,31 @@ const linesOpacity: Record<PlaceholderImage["variant"], string> = {
   grass: "opacity-70",
   clubhouse: "opacity-0",
   ball: "opacity-50",
-  map: "opacity-0",
 };
-
-/** A pin over the map grid. Decorative. */
-function MapPin() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 48 60"
-      className="absolute left-1/2 top-1/2 h-16 w-auto -translate-x-1/2 -translate-y-[85%] drop-shadow-md"
-    >
-      <path d="M24 58S4 34 4 21a20 20 0 0 1 40 0c0 13-20 37-20 37Z" fill="#33454a" />
-      <circle cx="24" cy="21" r="8" fill="#cee3de" />
-    </svg>
-  );
-}
 
 type Props = {
   image: PlaceholderImage;
   className?: string;
-  /** Show the small "photo to come" note (or custom text). On by default for the demo. */
+  /**
+   * Label the slot for the owner: `true` shows "Photo to come" and the shot
+   * the slot is waiting for, a string shows that text. Off by default, so the
+   * drawing stands on its own.
+   */
   note?: boolean | string;
 };
 
 /**
- * Stands in for a photograph. Reads as an image to assistive tech via the
- * alt text; the visible note tells the owner which shot goes here.
+ * A court drawn in the site's own colours, where a photograph will go once
+ * there is one. It is decoration: assistive tech skips it, because
+ * `image.alt` describes the photo that is planned, not the drawing on
+ * screen. When a real photo replaces it, that text becomes its alt.
  */
-export function Placeholder({ image, className = "", note = true }: Props) {
+export function Placeholder({ image, className = "", note = false }: Props) {
   return (
-    <div
-      role="img"
-      aria-label={image.alt}
-      className={`relative isolate overflow-hidden ${variantClass[image.variant]} ${className}`}
-    >
+    <div aria-hidden="true" className={`relative isolate overflow-hidden ${variantClass[image.variant]} ${className}`}>
       <CourtLines className={`absolute inset-0 h-full w-full ${linesOpacity[image.variant]}`} />
-      {image.variant === "map" ? <MapPin /> : null}
       {note ? (
-        <span
-          aria-hidden="true"
-          className="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-full bg-ink/60 px-2.5 py-1 text-base text-white backdrop-blur-sm"
-        >
+        <span className="absolute bottom-3 left-3 max-w-[calc(100%-1.5rem)] truncate rounded-full bg-ink/60 px-2.5 py-1 text-base text-white backdrop-blur-sm">
           {typeof note === "string" ? note : `Photo to come · ${image.alt}`}
         </span>
       ) : null}
