@@ -22,12 +22,14 @@ export function ContactStrip({ site }: { site: SiteInfo }) {
     <section aria-label="Quick contact" className="on-dark bg-slate-800 text-white">
       {/*
         One column of four rows below 480px; two columns from there (the right
-        column is the wider one so the email fits); four across from md.
+        column is the wider one so the email fits); four across from lg. An
+        upright tablet is too narrow for four: the email takes the room it
+        needs and the phone number breaks onto three lines.
       */}
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 min-[480px]:grid-cols-[0.8fr_1.2fr] md:grid-cols-[0.85fr_1.15fr_0.85fr_1.15fr]">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 min-[480px]:grid-cols-[0.8fr_1.2fr] lg:grid-cols-[0.85fr_1.15fr_0.85fr_1.15fr]">
         <a
           href={telHref(site.phone)}
-          className={`${link} border-b border-white/10 min-[480px]:border-r md:border-b-0`}
+          className={`${link} border-b border-white/10 min-[480px]:border-r lg:border-b-0`}
         >
           <PhoneIcon />
           <span>
@@ -39,7 +41,7 @@ export function ContactStrip({ site }: { site: SiteInfo }) {
           href={site.links.map}
           target="_blank"
           rel="noopener noreferrer"
-          className={`${link} border-b border-white/10 md:border-b-0 md:border-r`}
+          className={`${link} border-b border-white/10 lg:border-b-0 lg:border-r`}
         >
           <PinIcon />
           <span>

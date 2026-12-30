@@ -43,7 +43,7 @@ export default async function HomePage() {
         <Container className="grid gap-10 pb-14 pt-10 md:grid-cols-12 md:items-center md:gap-8 md:pb-20 md:pt-16">
           <div className="md:col-span-7">
             <Eyebrow>{site.hero.eyebrow}</Eyebrow>
-            <h1 className="font-display soft mt-4 text-[2.5rem] font-medium leading-[1.02] tracking-tight text-slate-800 sm:text-5xl md:text-[3.75rem]">
+            <h1 className="font-display soft mt-4 text-[2.5rem] font-medium leading-[1.02] tracking-tight text-slate-800 sm:text-5xl lg:text-[3.75rem]">
               {site.hero.headline}
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-muted">{site.hero.lede}</p>
