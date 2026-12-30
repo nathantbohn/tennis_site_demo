@@ -38,7 +38,7 @@ h2 or a price figure. It also reports, per page, the share of characters under
 
 | Path            | What                                                                     |
 | --------------- | ------------------------------------------------------------------------ |
-| `app/`          | Routes (App Router): `/`, `/services`, `/schedule`, `/tournaments`, `/contact`, plus sitemap, robots, icons and the Open Graph image |
+| `app/`          | Routes (App Router). The public pages (`/`, `/services`, `/schedule`, `/tournaments`, `/contact`) are in the `(site)` route group, which gives them the header and footer; `/admin-preview` has its own frame. Plus sitemap, robots, icons and the Open Graph image |
 | `components/`   | UI. Server components by default. The client components are `NavLinks`, `TournamentForm`, the admin preview (`components/admin-preview/`) and its overlay (`components/preview/`) |
 | `data/`         | **All editable content**, as JSON, typed by `data/types.ts`              |
 | `lib/content.ts`| The only place that reads `/data`. Pages call `getSite()`, `getSchedule()` and friends |
@@ -112,9 +112,10 @@ The Hobby plan is fine for the Phase 1 preview. There are no secrets in Phase 1;
 ## Admin preview
 
 `/admin-preview` is a UI-only mockup of the Phase 2 admin: schedule, pricing
-and tournament applications. It is not linked from the menu, is not indexed,
-and is connected to nothing. There is no login, no database, and nothing is
-sent anywhere.
+and tournament applications. The footer links to it as "Site admin
+(preview)"; it is not in the menu, is not indexed, and is connected to
+nothing. There is no login, no database, and nothing is sent anywhere.
+Removing a row asks first and can be undone.
 
 To show what editing will feel like, schedule and pricing edits made there
 are kept in the browser tab (`lib/preview-edits.ts`, in `sessionStorage`) and

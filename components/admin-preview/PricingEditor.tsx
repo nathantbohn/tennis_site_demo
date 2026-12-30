@@ -6,11 +6,11 @@ import type { PriceItem, PricingCategory } from "@/data/types";
 import { formatPrice } from "@/lib/format";
 import { useAdminPreview } from "@/lib/admin-preview/store";
 import { buttonClass } from "@/components/ButtonLink";
-import { PencilIcon, PlusIcon, TrashIcon } from "@/components/Icons";
+import { ArrowIcon, PlusIcon } from "@/components/Icons";
+import { RemoveConfirm, RowActions } from "@/components/admin-preview/RowActions";
 import {
   adminCardClass,
   adminFormCardClass,
-  adminIconButtonClass,
   adminInputClass,
   adminLabelClass,
   adminTextLinkClass,
@@ -219,6 +219,8 @@ function ItemForm({
 export function PricingEditor() {
   const { pricing, addPriceItem, updatePriceItem, deletePriceItem } = useAdminPreview();
   const [editing, setEditing] = useState<"new" | string | null>(null);
+  // The item waiting on "Remove" / "Keep it".
+  const [removing, setRemoving] = useState<string | null>(null);
 
   const groups = CATEGORY_ORDER.map((category) => ({
     category,
@@ -230,17 +232,11 @@ export function PricingEditor() {
       <div className="flex items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold text-slate-800">Pricing</h1>
-          <p className="mt-1 text-base text-ink-muted">
-            Add, edit or remove prices, then see them on{" "}
-            <Link href="/#pricing" className={adminTextLinkClass}>
-              the home page
-            </Link>{" "}
-            and under{" "}
-            <Link href="/services#membership" className={adminTextLinkClass}>
-              membership rates
-            </Link>
-            .
-          </p>
+          <p className="mt-1 text-base text-ink-muted">Add, edit or remove prices.</p>
+          <Link href="/#pricing" className={adminTextLinkClass}>
+            See prices on the site
+            <ArrowIcon />
+          </Link>
         </div>
         {editing === null ? (
           <button type="button" onClick={() => setEditing("new")} className={buttonClass("primary", "md", "shrink-0")}>
@@ -305,6 +301,17 @@ export function PricingEditor() {
                     setEditing(null);
                   }}
                 />
+              ) : removing === item.id ? (
+                <RemoveConfirm
+                  key={item.id}
+                  question="Remove this price?"
+                  detail={`${item.name}, ${formatPrice(item.price)} ${item.unit}`}
+                  onConfirm={() => {
+                    deletePriceItem(item.id);
+                    setRemoving(null);
+                  }}
+                  onCancel={() => setRemoving(null)}
+                />
               ) : (
                 <article key={item.id} className={adminCardClass}>
                   <div className="flex items-start justify-between gap-3">
@@ -325,24 +332,14 @@ export function PricingEditor() {
                         <p className="mt-1 text-base text-ink-muted">{item.description}</p>
                       ) : null}
                     </div>
-                    <div className="flex shrink-0 gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => setEditing(item.id)}
-                        aria-label={`Edit ${item.name}, ${item.unit}`}
-                        className={adminIconButtonClass}
-                      >
-                        <PencilIcon />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => deletePriceItem(item.id)}
-                        aria-label={`Delete ${item.name}, ${item.unit}`}
-                        className={adminIconButtonClass}
-                      >
-                        <TrashIcon />
-                      </button>
-                    </div>
+                    <RowActions
+                      label={`${item.name}, ${item.unit}`}
+                      onEdit={() => {
+                        setRemoving(null);
+                        setEditing(item.id);
+                      }}
+                      onRemove={() => setRemoving(item.id)}
+                    />
                   </div>
                 </article>
               ),

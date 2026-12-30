@@ -8,10 +8,14 @@ export const adminCardClass = "rounded-2xl bg-white p-4 shadow-[0_1px_2px_rgb(16
 
 export const adminFormCardClass = "rounded-2xl bg-aqua-100 p-4 ring-1 ring-inset ring-slate-500/25";
 
-/** A compact, square icon-only button (edit/delete) — the same "quiet" treatment as ButtonLink's quiet variant, just sized for an icon instead of a label. */
-export const adminIconButtonClass =
-  "flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink ring-1 ring-inset ring-slate-500/40 transition-colors hover:bg-sage-100 active:bg-aqua-100";
+/** A row's Edit or Remove button: an icon with its word, at least 44px tall, in ButtonLink's "quiet" treatment. */
+export const adminRowButtonClass =
+  "inline-flex min-h-11 items-center gap-2 rounded-full px-3.5 text-base font-semibold text-ink ring-1 ring-inset ring-slate-500/40 transition-colors hover:bg-sage-100 active:bg-aqua-100";
 
-/** An inline text link inside admin copy, e.g. "see the public schedule". */
+/** The "yes, remove it" button. Dark, not red: red is kept for the one accent heading and form errors. */
+export const adminRemoveButtonClass =
+  "inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-slate-800 px-4 text-base font-semibold text-white transition-colors hover:bg-slate-900";
+
+/** A text link on a line of its own, e.g. "See the public schedule". Tall enough to tap. */
 export const adminTextLinkClass =
-  "font-semibold text-ink underline decoration-slate-500/50 underline-offset-4 hover:decoration-slate-800";
+  "inline-flex min-h-11 items-center gap-1.5 text-base font-semibold text-ink underline decoration-slate-500/50 underline-offset-4 hover:decoration-slate-800";
