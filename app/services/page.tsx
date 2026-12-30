@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import { getPriceItems, getPricing, getServices, getSite } from "@/lib/content";
 import { resolveCtaHref } from "@/lib/cta";
-import { formatPrice } from "@/lib/format";
-import { membershipTable } from "@/lib/pricing";
 import { ButtonLink } from "@/components/ButtonLink";
 import { Container } from "@/components/Container";
 import { ArrowIcon, CheckIcon } from "@/components/Icons";
-import { MembershipTable } from "@/components/MembershipTable";
+import { LiveMembershipTable, LiveServicePrices } from "@/components/preview/live";
 import { Placeholder } from "@/components/Placeholder";
 import { SectionHeading } from "@/components/SectionHeading";
 
@@ -19,7 +17,7 @@ export const metadata: Metadata = {
 
 export default async function ServicesPage() {
   const [site, services, allPricing] = await Promise.all([getSite(), getServices(), getPricing()]);
-  const membership = membershipTable(allPricing);
+  const membershipRates = allPricing.filter((item) => item.category === "membership");
   const withPricing = await Promise.all(
     services.map(async (service) => ({
       service,
@@ -81,27 +79,7 @@ export default async function ServicesPage() {
                       </li>
                     ))}
                   </ul>
-                  {pricing.length > 0 ? (
-                    <ul
-                      className="mt-5 divide-y divide-slate-500/20 rounded-2xl bg-aqua-100 px-4 ring-1 ring-inset ring-slate-500/30"
-                      aria-label="Pricing"
-                    >
-                      {pricing.map((item) => (
-                        <li
-                          key={item.id}
-                          className="flex flex-wrap items-baseline justify-between gap-x-4 py-2.5 text-base"
-                        >
-                          <span className="font-medium">{item.name}</span>
-                          <span className="whitespace-nowrap">
-                            <span className="font-display text-xl font-medium text-slate-800">
-                              {formatPrice(item.price)}
-                            </span>{" "}
-                            <span className="text-ink-muted">{item.unit}</span>
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
+                  <LiveServicePrices ids={service.pricingIds} items={pricing} />
                   <ButtonLink
                     href={resolveCtaHref(service.cta.action, site, ctaContext)}
                     className="mt-7 w-full sm:w-auto"
@@ -117,7 +95,7 @@ export default async function ServicesPage() {
         })}
       </div>
 
-      {membership.rows.length > 0 ? (
+      {membershipRates.length > 0 ? (
         <section
           id="membership"
           aria-labelledby="membership-title"
@@ -133,7 +111,7 @@ export default async function ServicesPage() {
               />
             </div>
             <div className="mt-8 md:col-span-7 md:mt-0">
-              <MembershipTable table={membership} caption={`Membership rates at ${site.name}`} />
+              <LiveMembershipTable rates={membershipRates} caption={`Membership rates at ${site.name}`} />
               {site.membership.notes.map((note) => (
                 <p key={note} className="mt-4 text-base text-ink-muted">
                   {note}

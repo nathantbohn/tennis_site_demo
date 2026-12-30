@@ -1,23 +1,27 @@
 "use client";
 
 /**
- * All state for /admin-preview lives here, in memory, for the tab of the
- * browser the demo is running in. There is no database and no API call —
- * refreshing the page (or closing the tab) throws everything away and the
- * three screens go back to this seed data. That is deliberate: this is a
+ * State for /admin-preview. There is no database and no API call: this is a
  * UI preview of the Phase 2 admin, not the real thing.
  *
- * Schedule and pricing seed from the site's real data files so editing
- * them here previews editing the actual content shape. Applications have
- * no real data to seed from (Phase 1 never stores a submitted application
- * — see lib/applications.ts), so lib/admin-preview/mockData.ts invents a
- * plausible set, which the server layout dates and passes in.
+ * Schedule and pricing start from the site's own data (handed down by the
+ * server layout) so editing them here previews editing the actual content
+ * shape. Edits to them are kept in this browser tab by lib/preview-edits.ts,
+ * which is also what lets the public pages show them: this provider holds no
+ * copy of its own, it reads and writes that store. Closing the tab, or
+ * "Discard edits", goes back to the site's data.
+ *
+ * Applications have no real data to start from (Phase 1 never stores a
+ * submitted application, see lib/applications.ts), so
+ * lib/admin-preview/mockData.ts invents a plausible set, which the server
+ * layout dates and passes in. Their status changes live in memory only and
+ * reset on reload.
  */
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
-import scheduleJson from "@/data/schedule.json";
-import pricingJson from "@/data/pricing.json";
-import type { PriceItem, ScheduleEntry } from "@/data/types";
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import type { DayOfWeek, PriceItem, PricingCategory, ScheduleEntry } from "@/data/types";
 import type { AdminApplication, ApplicationStatus } from "@/lib/admin-preview/types";
+import { clearPreviewEdits, savePricingEdits, saveScheduleEdits } from "@/lib/preview-edits";
+import { useEditedPricing, useEditedSchedule, usePreviewVersions } from "@/lib/preview-edits-context";
 
 function makeId(prefix: string): string {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
@@ -25,6 +29,15 @@ function makeId(prefix: string): string {
   }
   return `${prefix}-${Date.now().toString(36)}`;
 }
+
+/** Confirmation of the latest change, with where to see it on the public site. */
+export type SavedNotice = {
+  /** New on every change, so the same message twice is still announced. */
+  id: number;
+  message: string;
+  href: string;
+  linkLabel: string;
+};
 
 type AdminPreviewContextValue = {
   schedule: ScheduleEntry[];
@@ -39,47 +52,138 @@ type AdminPreviewContextValue = {
 
   applications: AdminApplication[];
   setApplicationStatus: (id: string, status: ApplicationStatus) => void;
+
+  /** True while this tab holds schedule or pricing edits. */
+  hasEdits: boolean;
+  /** Throws the edits away: the admin and the public pages go back to the site's data. */
+  discardEdits: () => void;
+
+  saved: SavedNotice | null;
+  dismissSaved: () => void;
 };
 
 const AdminPreviewContext = createContext<AdminPreviewContextValue | null>(null);
 
+/** Where a removed session used to be on the public site: that day on the schedule page. */
+function dayHref(day: DayOfWeek): string {
+  return `/schedule#${day.toLowerCase()}`;
+}
+
+/** One session on the public schedule page (see LiveSchedule in components/preview/live.tsx). */
+function sessionHref(id: string): string {
+  return `/schedule#session-${encodeURIComponent(id)}`;
+}
+
+/** Where a price change shows: membership rates are on Services, the rest on Home. */
+function pricingHref(category: PricingCategory): string {
+  return category === "membership" ? "/services#membership" : "/#pricing";
+}
+
 export function AdminPreviewProvider({
   children,
+  initialSchedule,
+  initialPricing,
   initialApplications,
 }: {
   children: ReactNode;
+  initialSchedule: ScheduleEntry[];
+  initialPricing: PriceItem[];
   initialApplications: AdminApplication[];
 }) {
-  const [schedule, setSchedule] = useState<ScheduleEntry[]>(() =>
-    (scheduleJson as ScheduleEntry[]).map((entry) => ({ ...entry })),
-  );
-  const [pricing, setPricing] = useState<PriceItem[]>(() =>
-    (pricingJson as PriceItem[]).map((item) => ({ ...item })),
-  );
+  const versions = usePreviewVersions();
+  const editedSchedule = useEditedSchedule();
+  const editedPricing = useEditedPricing();
+  const schedule = editedSchedule ?? initialSchedule;
+  const pricing = editedPricing ?? initialPricing;
+
   const [applications, setApplications] = useState<AdminApplication[]>(() =>
     initialApplications.map((application) => ({ ...application })),
   );
+  const [saved, setSaved] = useState<SavedNotice | null>(null);
 
-  const value = useMemo<AdminPreviewContextValue>(
-    () => ({
+  const announce = useCallback((message: string, href: string) => {
+    setSaved((previous) => ({ id: (previous?.id ?? 0) + 1, message, href, linkLabel: "See it on the site" }));
+  }, []);
+  const dismissSaved = useCallback(() => setSaved(null), []);
+  const discardEdits = useCallback(() => {
+    clearPreviewEdits();
+    setSaved(null);
+  }, []);
+
+  const value = useMemo<AdminPreviewContextValue>(() => {
+    const commitSchedule = (rows: ScheduleEntry[], message: string, href: string) => {
+      saveScheduleEdits(versions.schedule, rows);
+      announce(message, href);
+    };
+    const commitPricing = (rows: PriceItem[], message: string, category: PricingCategory) => {
+      savePricingEdits(versions.pricing, rows);
+      announce(message, pricingHref(category));
+    };
+    return {
       schedule,
-      addScheduleEntry: (entry) => setSchedule((rows) => [...rows, { ...entry, id: makeId("schedule") }]),
+      addScheduleEntry: (entry) => {
+        const id = makeId("schedule");
+        commitSchedule([...schedule, { ...entry, id }], "Added.", sessionHref(id));
+      },
       updateScheduleEntry: (id, entry) =>
-        setSchedule((rows) => rows.map((row) => (row.id === id ? { ...entry, id } : row))),
-      deleteScheduleEntry: (id) => setSchedule((rows) => rows.filter((row) => row.id !== id)),
+        commitSchedule(
+          // Keep whatever the form does not edit; a cleared field arrives as undefined and wins.
+          schedule.map((row) => (row.id === id ? { ...row, ...entry, id } : row)),
+          "Saved.",
+          sessionHref(id),
+        ),
+      deleteScheduleEntry: (id) => {
+        const row = schedule.find((candidate) => candidate.id === id);
+        if (!row) return;
+        commitSchedule(
+          schedule.filter((candidate) => candidate.id !== id),
+          "Removed.",
+          dayHref(row.day),
+        );
+      },
 
       pricing,
-      addPriceItem: (item) => setPricing((rows) => [...rows, { ...item, id: makeId("price") }]),
+      addPriceItem: (item) =>
+        commitPricing([...pricing, { ...item, id: makeId("price") }], "Added.", item.category),
       updatePriceItem: (id, item) =>
-        setPricing((rows) => rows.map((row) => (row.id === id ? { ...item, id } : row))),
-      deletePriceItem: (id) => setPricing((rows) => rows.filter((row) => row.id !== id)),
+        commitPricing(
+          // Keep whatever the form does not edit (a pass's detail lines, for one).
+          pricing.map((row) => (row.id === id ? { ...row, ...item, id } : row)),
+          "Saved.",
+          item.category,
+        ),
+      deletePriceItem: (id) => {
+        const row = pricing.find((candidate) => candidate.id === id);
+        if (!row) return;
+        commitPricing(
+          pricing.filter((candidate) => candidate.id !== id),
+          "Removed.",
+          row.category,
+        );
+      },
 
       applications,
       setApplicationStatus: (id, status) =>
         setApplications((rows) => rows.map((row) => (row.id === id ? { ...row, status } : row))),
-    }),
-    [schedule, pricing, applications],
-  );
+
+      hasEdits: editedSchedule !== null || editedPricing !== null,
+      discardEdits,
+
+      saved,
+      dismissSaved,
+    };
+  }, [
+    schedule,
+    pricing,
+    applications,
+    editedSchedule,
+    editedPricing,
+    versions,
+    saved,
+    announce,
+    dismissSaved,
+    discardEdits,
+  ]);
 
   return <AdminPreviewContext.Provider value={value}>{children}</AdminPreviewContext.Provider>;
 }

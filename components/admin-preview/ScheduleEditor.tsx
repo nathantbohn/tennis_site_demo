@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState, type FormEvent } from "react";
 import { DAYS_OF_WEEK, type DayOfWeek, type ScheduleEntry, type ScheduleKind } from "@/data/types";
 import { DAY_LABELS, formatTimeRange } from "@/lib/format";
@@ -13,6 +14,7 @@ import {
   adminIconButtonClass,
   adminInputClass,
   adminLabelClass,
+  adminTextLinkClass,
 } from "@/components/admin-preview/adminStyles";
 
 type FormValues = {
@@ -213,7 +215,13 @@ export function ScheduleEditor() {
       <div className="flex items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold text-slate-800">Schedule</h1>
-          <p className="mt-1 text-base text-ink-muted">Add, edit or remove rows. Changes only exist in this tab.</p>
+          <p className="mt-1 text-base text-ink-muted">
+            Add, edit or remove rows, then{" "}
+            <Link href="/schedule" className={adminTextLinkClass}>
+              see the public schedule
+            </Link>
+            .
+          </p>
         </div>
         {editing === null ? (
           <button type="button" onClick={() => setEditing("new")} className={buttonClass("primary", "md", "shrink-0")}>

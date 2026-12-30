@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { getScheduleByDay, getSite } from "@/lib/content";
-import { DAY_LABELS } from "@/lib/format";
+import { getSchedule, getSite } from "@/lib/content";
 import { smsHref, telHref } from "@/lib/phone";
 import { ButtonLink } from "@/components/ButtonLink";
 import { Container } from "@/components/Container";
 import { MessageIcon, PhoneIcon } from "@/components/Icons";
-import { ScheduleDaySection, ScheduleLegend } from "@/components/ScheduleTable";
+import { LiveSchedule } from "@/components/preview/live";
 import { SectionHeading } from "@/components/SectionHeading";
 
 export const metadata: Metadata = {
@@ -16,8 +15,7 @@ export const metadata: Metadata = {
 };
 
 export default async function SchedulePage() {
-  const [site, days] = await Promise.all([getSite(), getScheduleByDay()]);
-  const kinds = [...new Set(days.flatMap((group) => group.entries.map((entry) => entry.kind)))];
+  const [site, entries] = await Promise.all([getSite(), getSchedule()]);
   const { season, notes } = site.schedule;
 
   return (
@@ -41,32 +39,9 @@ export default async function SchedulePage() {
             ) : null}
           </div>
         ) : null}
-
-        <nav aria-label="Jump to day" className="mt-8 -mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-          <ul className="flex gap-2">
-            {days.map((group) => (
-              <li key={group.day}>
-                <a
-                  href={`#${group.day.toLowerCase()}`}
-                  className="inline-flex min-h-11 items-center rounded-full bg-aqua-100 px-4 text-base font-medium ring-1 ring-inset ring-slate-500/30 hover:bg-aqua-200"
-                >
-                  <span className="sm:hidden">{group.day}</span>
-                  <span className="hidden sm:inline">{DAY_LABELS[group.day]}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="mt-6">
-          <ScheduleLegend kinds={kinds} />
-        </div>
       </Container>
 
-      <Container className="mt-10 space-y-12 md:mt-14 md:space-y-16">
-        {days.map((group) => (
-          <ScheduleDaySection key={group.day} group={group} />
-        ))}
-      </Container>
+      <LiveSchedule entries={entries} />
 
       <Container className="mt-16">
         <div className="on-dark rounded-3xl bg-slate-800 p-6 text-white sm:p-10 md:flex md:items-center md:justify-between md:gap-10">

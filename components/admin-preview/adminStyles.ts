@@ -11,3 +11,7 @@ export const adminFormCardClass = "rounded-2xl bg-aqua-100 p-4 ring-1 ring-inset
 /** A compact, square icon-only button (edit/delete) — the same "quiet" treatment as ButtonLink's quiet variant, just sized for an icon instead of a label. */
 export const adminIconButtonClass =
   "flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink ring-1 ring-inset ring-slate-500/40 transition-colors hover:bg-sage-100 active:bg-aqua-100";
+
+/** An inline text link inside admin copy, e.g. "see the public schedule". */
+export const adminTextLinkClass =
+  "font-semibold text-ink underline decoration-slate-500/50 underline-offset-4 hover:decoration-slate-800";
