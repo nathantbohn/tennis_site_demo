@@ -1,10 +1,39 @@
 [
   {
-    "id": "fall-classic-2026",
-    "name": "Fall Classic",
-    "startDate": "2026-10-17",
-    "endDate": "2026-10-18",
-    "registrationCloses": "2026-10-12",
+    "id": "mixed-doubles-social",
+    "name": "Mixed Doubles Social",
+    "startDate": "2027-01-16",
+    "registrationCloses": "2027-01-12",
+    "format": "One-day round robin. Short sets, rotating partners, prizes for the top pair.",
+    "divisions": ["Mixed doubles 6.0–7.0", "Mixed doubles 8.0+"],
+    "entryFee": 25,
+    "entryFeeNote": "Per player. Includes lunch.",
+    "description": "A low-pressure Saturday of mixed doubles. Sign up solo and we will pair you.",
+    "todo": "TODO(fred): placeholder event. All three tournaments here are samples, named without a season on purpose: while data/demo.json sets sampleDatesWrittenFor, their dates move forward a week at a time so the demo always has open events (see lib/sample-dates.ts). The current site's tournament page is blank. What tournaments are actually planned, and what are the dates, divisions and fees?"
+  },
+  {
+    "id": "doubles-shootout",
+    "name": "Doubles Shootout",
+    "startDate": "2027-02-06",
+    "registrationCloses": "2027-02-02",
+    "format": "Compass draw, so every team plays at least three matches.",
+    "divisions": [
+      "Men's doubles 3.5",
+      "Men's doubles 4.0+",
+      "Women's doubles 3.5",
+      "Women's doubles 4.0+"
+    ],
+    "entryFee": 30,
+    "entryFeeNote": "Per player.",
+    "description": "A full day of doubles. Every team plays at least three matches, win or lose.",
+    "todo": "TODO(fred): placeholder event."
+  },
+  {
+    "id": "club-classic",
+    "name": "Club Classic",
+    "startDate": "2027-03-06",
+    "endDate": "2027-03-07",
+    "registrationCloses": "2027-03-01",
     "format": "Round-robin pools into a single-elimination draw. Best of three sets, 10-point match tiebreak in place of a third set.",
     "divisions": [
       "Men's singles 3.5",
@@ -20,36 +49,7 @@
     ],
     "entryFee": 35,
     "entryFeeNote": "Per player, per event. Play a second event for $15.",
-    "description": "Our biggest weekend of the year. Two days of tennis for every level, lunch on the clubhouse porch, and trophies for winners and finalists.",
-    "todo": "TODO(fred): placeholder tournament (renamed from 'Fall Clay Classic' — court surface is unverified, see facility.todo in site.json). The current site says the club welcomes players from beginners to advanced levels. What tournaments are actually planned, and what are the dates, divisions and fees?"
-  },
-  {
-    "id": "holiday-mixed-2026",
-    "name": "Holiday Mixed Doubles Social",
-    "startDate": "2026-12-05",
-    "registrationCloses": "2026-12-01",
-    "format": "One-day round robin. Short sets, rotating partners, prizes for the top pair.",
-    "divisions": ["Mixed doubles 6.0–7.0", "Mixed doubles 8.0+"],
-    "entryFee": 25,
-    "entryFeeNote": "Per player. Includes lunch.",
-    "description": "A low-pressure Saturday of mixed doubles to close out the year. Sign up solo and we will pair you.",
-    "todo": "TODO(fred): placeholder event."
-  },
-  {
-    "id": "new-year-doubles-2027",
-    "name": "New Year Doubles Shootout",
-    "startDate": "2027-01-09",
-    "registrationCloses": "2027-01-05",
-    "format": "Compass draw, so every team plays at least three matches.",
-    "divisions": [
-      "Men's doubles 3.5",
-      "Men's doubles 4.0+",
-      "Women's doubles 3.5",
-      "Women's doubles 4.0+"
-    ],
-    "entryFee": 30,
-    "entryFeeNote": "Per player.",
-    "description": "Start the year with a full day of doubles under the January sun.",
+    "description": "Our biggest weekend of the year. Two days of tennis for every level, lunch at the clubhouse, and trophies for winners and finalists.",
     "todo": "TODO(fred): placeholder event."
   }
 ]

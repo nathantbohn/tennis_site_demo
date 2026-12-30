@@ -15,6 +15,20 @@ export type Reviewable = {
   todo?: string;
 };
 
+/**
+ * Demo-only settings (data/demo.json). Not club content, and not a Phase 2
+ * model: it goes away when real tournaments and posts replace the samples.
+ */
+export type DemoSettings = Reviewable & {
+  /**
+   * The Monday ("YYYY-MM-DD") the sample tournaments and posts were dated
+   * for. While it is set, their dates move forward a whole week at a time
+   * (see lib/sample-dates.ts) so the demo never shows a stale calendar.
+   * Leave it out to show every date exactly as written.
+   */
+  sampleDatesWrittenFor?: string;
+};
+
 export type DayOfWeek = "Mon" | "Tue" | "Wed" | "Thu" | "Fri" | "Sat" | "Sun";
 
 export const DAYS_OF_WEEK: readonly DayOfWeek[] = [

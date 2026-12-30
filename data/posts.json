@@ -1,19 +1,19 @@
 [
   {
-    "id": "post-2026-11-09",
+    "id": "post-evenings",
     "source": "club",
-    "publishedAt": "2026-11-09T15:00:00Z",
-    "body": "Fall evenings on the courts are hard to beat. Come hit.",
+    "publishedAt": "2026-12-26T15:00:00Z",
+    "body": "Evenings under the lights are hard to beat. Come hit.",
     "image": {
       "variant": "dusk",
       "alt": "A court at dusk with the lights on"
     },
-    "todo": "TODO(fred): sample post, written as a generic club update since there's no Instagram account to pull from yet (see the `todo` on site.social in site.json). No permalink for now — one of these three used to link to instagram.com/fred.deland, which was the wrong account. Once a real Instagram is set up in Phase 2, this can go back to `\"source\": \"instagram\"` with a real permalink. The three dates were set to the 21 days before 2026-11-10 for the demo; refresh them before showing it again."
+    "todo": "TODO(fred): sample post, written as a generic club update since there's no Instagram account to pull from yet (see the `todo` on site.social in site.json). No permalink for now — one of these three used to link to instagram.com/fred.deland, which was the wrong account. Once a real Instagram is set up in Phase 2, this can go back to `\"source\": \"instagram\"` with a real permalink. The three dates are written for the week of 2026-12-28 and roll forward a week at a time while data/demo.json sets sampleDatesWrittenFor, so they always read as the last two weeks."
   },
   {
-    "id": "post-2026-11-06",
+    "id": "post-round-robin",
     "source": "club",
-    "publishedAt": "2026-11-06T15:00:00Z",
+    "publishedAt": "2026-12-23T15:00:00Z",
     "body": "Saturday round robin, all levels welcome. Starts at 10. Text 386-837-9123 to get on the list.",
     "image": {
       "variant": "grass",
@@ -22,9 +22,9 @@
     "todo": "TODO(fred): sample post."
   },
   {
-    "id": "post-2026-11-03",
+    "id": "post-juniors",
     "source": "club",
-    "publishedAt": "2026-11-03T15:00:00Z",
+    "publishedAt": "2026-12-20T15:00:00Z",
     "body": "Junior after-school tennis for ages 8 to 12, Mondays at 4. Racquets available to borrow, so just bring sneakers and water.",
     "image": {
       "variant": "ball",

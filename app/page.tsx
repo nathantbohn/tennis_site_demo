@@ -16,6 +16,11 @@ import { PriceList } from "@/components/PriceList";
 import { SampleNote } from "@/components/SampleNote";
 import { SectionHeading } from "@/components/SectionHeading";
 
+// "Latest from the club" shows dated posts, and the sample ones roll forward
+// with the calendar (see lib/sample-dates.ts), so re-render at most hourly
+// instead of freezing the dates at build time.
+export const revalidate = 3600;
+
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite();
   const title = `${site.name} · Tennis in ${site.address.city}, ${site.address.state}`;
