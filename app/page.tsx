@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getLatestPosts, getPricing, getServices, getSite } from "@/lib/content";
-import { formatTime } from "@/lib/format";
+import { formatList, formatPrice, formatTime } from "@/lib/format";
 import { BOOK_HREF } from "@/lib/nav";
 import { formatPhone, smsHref, telHref } from "@/lib/phone";
+import { membershipTable, nonMembershipItems } from "@/lib/pricing";
 import { AcePass } from "@/components/AcePass";
 import { ButtonLink } from "@/components/ButtonLink";
 import { ContactStrip } from "@/components/ContactStrip";
@@ -13,7 +14,6 @@ import { ArrowIcon, PhoneIcon } from "@/components/Icons";
 import { LatestPosts } from "@/components/LatestPosts";
 import { Placeholder } from "@/components/Placeholder";
 import { PriceList } from "@/components/PriceList";
-import { SampleNote } from "@/components/SampleNote";
 import { SectionHeading } from "@/components/SectionHeading";
 
 // "Latest from the club" shows dated posts, and the sample ones roll forward
@@ -39,8 +39,12 @@ export default async function HomePage() {
     getLatestPosts(3),
   ]);
   const acePass = pricing.find((p) => p.featured) ?? pricing[0];
-  const otherPricing = pricing.filter((p) => p !== acePass);
+  const otherPricing = nonMembershipItems(pricing).filter((p) => p !== acePass);
+  const membership = membershipTable(pricing);
   const hours = site.hours[0];
+  const openLine = hours
+    ? `${hours.label.toLowerCase()}, ${formatTime(hours.open)} – ${formatTime(hours.close)}`
+    : site.hoursLabel.charAt(0).toLowerCase() + site.hoursLabel.slice(1);
 
   return (
     <>
@@ -76,7 +80,7 @@ export default async function HomePage() {
                   .{" "}
                 </>
               ) : null}
-              Open {hours.label.toLowerCase()}, {formatTime(hours.open)} – {formatTime(hours.close)}.
+              Open {openLine}.
             </p>
           </div>
 
@@ -154,21 +158,42 @@ export default async function HomePage() {
         <Container className="md:grid md:grid-cols-12 md:gap-12">
           <div className="md:col-span-5">
             <SectionHeading
-              eyebrow="Pricing"
+              eyebrow="Rates"
               id="pricing-heading"
-              title="Court time that is easy to say yes to"
-              lede="No membership required. Play once, or buy a pass and make it a habit."
+              title="Membership and rates"
+              lede={`Join for a season or a year, or start with the ${acePass.name}: ${acePass.unit} of court time for one flat price.`}
             />
-            <SampleNote />
             <div className="mt-8">
               <AcePass item={acePass} site={site} />
             </div>
           </div>
           <div className="mt-12 md:col-span-7 md:mt-0 md:pt-2">
             <PriceList items={otherPricing} />
-            <p className="mt-6 text-base text-ink-muted">
-              Prices are per person unless noted and can change with the season. Call or text to
-              confirm before you come out.
+            {membership.lowest !== undefined ? (
+              <section aria-labelledby="pricing-membership" className="mt-8">
+                <h3
+                  id="pricing-membership"
+                  className="text-sm font-semibold uppercase tracking-[0.16em] text-slate-800"
+                >
+                  Membership
+                </h3>
+                <p className="mt-3 leading-relaxed">
+                  {formatList(membership.rows.map((row, i) => (i === 0 ? row.plan : row.plan.toLowerCase())))}{" "}
+                  memberships, for {formatList(membership.terms, "or")}, from{" "}
+                  <span className="font-display text-xl font-medium text-slate-800">
+                    {formatPrice(membership.lowest)}
+                  </span>
+                  .
+                </p>
+                <ButtonLink href="/services#membership" variant="quiet" className="mt-4">
+                  See all membership rates
+                  <ArrowIcon />
+                </ButtonLink>
+              </section>
+            ) : null}
+            <p className="mt-8 text-base text-ink-muted">
+              Rates for clinics, leagues and junior programs change with the season. Call or text{" "}
+              {site.owner.firstName} for the current ones.
             </p>
           </div>
         </Container>

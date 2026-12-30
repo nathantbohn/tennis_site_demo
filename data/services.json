@@ -1,112 +1,158 @@
 [
   {
     "id": "private-lessons",
-    "name": "Private lessons",
+    "name": "Private and semi-private lessons",
     "tagline": "One-on-one with a USPTA pro.",
     "audience": "All ages and ability levels, from a first swing to match strategy.",
     "description": [
-      "Every lesson is built around you: your goals, your game, your schedule. Fred has taught for more than 35 years and works with beginners, returning players, juniors and competitive adults.",
-      "Lessons run on the club's own courts, with plenty of time to slow the pace down and build the shot you came for."
+      "Every lesson is built around the student. New players start with the fundamentals: racquet skills, where to stand and which shot to choose. Then come game-situation drills and match strategy.",
+      "Fred has taught for more than 35 years, from first-time players to USTA national competitors. Bring a friend and split a semi-private lesson, or ask about lesson packages."
     ],
     "includes": [
-      "60-minute private or semi-private lesson",
-      "Court time and balls included",
-      "A short plan for what to work on before next time"
+      "One-hour private lessons",
+      "Semi-private lessons",
+      "Lesson packages available"
     ],
-    "pricingIds": ["private-lesson", "semi-private-lesson"],
-    "cta": { "label": "Text Fred to book a lesson", "action": "text" },
+    "pricingIds": [
+      "private-lesson-member",
+      "private-lesson"
+    ],
+    "cta": {
+      "label": "Text Fred to book a lesson",
+      "action": "text"
+    },
     "image": {
       "variant": "court",
       "alt": "Fred rallying with a student, mid-morning light"
     },
-    "todo": "TODO(fred): the real site says 'private and group lessons for all ages and ability levels'. The lesson length, what's included and the wording of everything else here is placeholder. Confirm."
+    "todo": "TODO(fred): built from the 'Professional Instruction' text and the rates on the current site's Services page. The wording is ours. Semi-private and package prices are not on the site, so none are shown."
   },
   {
     "id": "clinics",
     "name": "Clinics and group lessons",
-    "tagline": "Small groups, sorted by level, lots of hitting.",
-    "audience": "Adults 2.5 through 4.5, with a beginner clinic every week.",
+    "tagline": "One hour, grouped by level.",
+    "audience": "Adults from beginner to advanced, and teams.",
     "description": [
-      "Clinics are the easiest way into the club. Drop in, get grouped with players at your level and spend 90 minutes drilling, playing points and meeting people to play with later.",
-      "See the weekly schedule for days and times. No membership required."
+      "Adult clinics run for an hour, three times a week, split by level: up to 3.5, and 3.5 and up. Skills, drills and cardio clinics welcome every level.",
+      "Have a group? Any six players can start a new clinic. USTA and GVTL teams can book team practice and coaching."
     ],
     "includes": [
-      "90-minute clinics",
-      "Live-ball drills and point play, not just feeding",
-      "Loaner racquets if you are just getting started"
+      "Adult clinics by level, three times a week",
+      "Skills, drills and cardio clinics",
+      "Team practice and coaching for USTA and GVTL teams"
     ],
-    "pricingIds": ["adult-clinic"],
-    "cta": { "label": "See this week's clinics", "action": "/schedule" },
+    "pricingIds": [],
+    "cta": {
+      "label": "See this week's clinics",
+      "action": "/schedule"
+    },
     "image": {
       "variant": "grass",
       "alt": "Four adults at the net during a doubles drill, coach feeding balls"
     },
-    "todo": "TODO(fred): clinic length, levels and 'no membership required' are placeholders. Confirm."
+    "todo": "TODO(fred): clinic days and levels are from the Fall 2026 flyer; 'Skills - Drills - Cardio Clinics', group and team lessons and GVTL/USTA team practice are from the current site. Clinic prices are not on the site, so none are shown."
   },
   {
-    "id": "court-time",
-    "name": "Court time",
-    "tagline": "Lit courts, open 7 to 7.",
-    "audience": "Anyone who wants to play. Bring a partner or ask Fred to find you one.",
+    "id": "leagues",
+    "name": "Leagues and social play",
+    "tagline": "No partner needed.",
+    "audience": "Adults at every level, social or competitive.",
     "description": [
-      "Reserve a court by phone or text and just show up. The lights make evening play the best time of day in a Florida summer.",
-      "Play often? The ACE PASS covers five visits for one flat price."
+      "Adult doubles leagues run in eight-week sessions, mornings and evenings, grouped by level. You do not need a partner to sign up. There is a men's singles league too.",
+      "Prefer something looser? Organized drop-in play runs most mornings and three evenings a week. Seniors have their own social leagues, with Tea and Tennis days, and the calendar fills out with Grand Slam events and member socials."
     ],
     "includes": [
-      "Hourly court reservations by phone or text",
-      "Lights on for evening play",
-      "ACE PASS: 5 visits for one price"
+      "Eight-week doubles leagues, mornings and evenings",
+      "Organized drop-in play most days",
+      "Senior social leagues with Tea and Tennis days"
     ],
-    "pricingIds": ["ace-pass", "court-time"],
-    "cta": { "label": "Call to reserve a court", "action": "call" },
-    "image": {
-      "variant": "dusk",
-      "alt": "Courts at dusk with the lights just switched on"
+    "pricingIds": [],
+    "cta": {
+      "label": "See the weekly schedule",
+      "action": "/schedule"
     },
-    "todo": "TODO(fred): hourly reservation details are placeholders. Confirm how court time is actually booked today. Claims about court upkeep were removed from this copy until you tell us how the courts are actually maintained."
+    "image": {
+      "variant": "clubhouse",
+      "alt": "Players gathered at the clubhouse after a morning league match"
+    },
+    "todo": "TODO(fred): league and drop-in times are from the Fall 2026 flyer; senior social leagues, Tea and Tennis days, Grand Slam events and member social events are from the features list on the current home page. League fees are not on the site, so none are shown."
   },
   {
     "id": "juniors",
-    "name": "Junior camps and after-school tennis",
-    "tagline": "Red ball to high-school varsity.",
-    "audience": "Ages 5 to 17, grouped by age and level.",
+    "name": "Junior programs",
+    "tagline": "Ages 3 to 17, in four groups.",
+    "audience": "Ages 3 to 17, grouped by age and level.",
     "description": [
-      "Kids learn fast when it is fun. After-school sessions use the right ball and court size for each age, and summer and holiday camps fill the day with games, drills and match play.",
-      "Racquets are available to borrow, so there is nothing to buy before the first session."
+      "Juniors move up through four groups as they grow: Minions for ages 3 to 5, Munchkins for 5 to 7, Future Stars for 8 to 13 and Players Club for 13 to 17. Sessions run five weeks at a time.",
+      "There is a junior doubles league for ages 12 to 17, plus after-school and school-break programs, with Saturday mini camps to be announced. Members can book birthday tennis parties, too."
     ],
     "includes": [
-      "After-school clinics during the school year",
-      "Week-long summer and holiday camps",
-      "Match-play prep for middle and high school players"
+      "Five-week sessions for every age group",
+      "Junior doubles league, ages 12 to 17",
+      "After-school and school-break programs",
+      "USPTA Little Tennis for the youngest players"
     ],
-    "pricingIds": ["junior-clinic", "junior-camp"],
-    "cta": { "label": "Text Fred about junior programs", "action": "text" },
+    "pricingIds": [],
+    "cta": {
+      "label": "Text Fred about junior programs",
+      "action": "text"
+    },
     "image": {
       "variant": "ball",
       "alt": "A group of kids lined up at the baseline with red and orange balls"
     },
-    "todo": "TODO(fred): the real site mentions junior camps. Age ranges, after-school sessions and camp details are placeholders. Confirm."
+    "todo": "TODO(fred): groups, ages and session lengths are from the Fall 2026 flyer; after-school and Kids-on-Break programs, USPTA Little Tennis and birthday tennis parties are from the current site. Junior fees are not on the site, so none are shown. Saturday Drop & Shop mini camps are 'TBA' on the flyer."
   },
   {
-    "id": "leagues-events",
-    "name": "Leagues, socials and tournaments",
-    "tagline": "Something on the calendar every week.",
-    "audience": "Social players and competitors alike.",
+    "id": "court-time",
+    "name": "Court time and membership",
+    "tagline": "Six lit Har-Tru courts.",
+    "audience": "Anyone who wants to play, member or visitor.",
     "description": [
-      "The club runs events for both social and competitive members: weeknight leagues, Saturday round robins, mixed doubles socials and a few tournaments a year that are open to everyone.",
-      "New in town or back after a long break? A round robin is the fastest way to find your regular group."
+      "Play on six lit Har-Tru courts, then cool off in the clubhouse lounge or on the patio observation deck. Call or text Fred to set a time.",
+      "Members join for three months, six months or a year. Not ready to join? The ACE PASS covers five visits of court time for one flat price."
     ],
     "includes": [
-      "Weeknight men's, women's and mixed leagues",
-      "Saturday round robins, all levels welcome",
-      "Club tournaments with divisions from 2.5 up"
+      "Memberships for singles, couples, families, seniors and juniors",
+      "ACE PASS: five visits of court time",
+      "A player search network to find a game"
+    ],
+    "pricingIds": [
+      "ace-pass"
+    ],
+    "cta": {
+      "label": "See membership rates",
+      "action": "/services#membership"
+    },
+    "image": {
+      "variant": "dusk",
+      "alt": "Courts at dusk with the lights just switched on"
+    },
+    "todo": "TODO(fred): courts, lounge and deck are from the features list on the current home page; memberships and the ACE PASS from its Services and Schedule pages. How is a court booked today, and is there a price for a single visit?"
+  },
+  {
+    "id": "pro-shop",
+    "name": "Pro shop, stringing and ball machine",
+    "tagline": "Racquets restrung in 24 hours.",
+    "audience": "Players who need gear, a restring or extra reps.",
+    "description": [
+      "The clubhouse has a full tennis and golf pro shop, and racquets left for stringing are ready within 24 hours.",
+      "Want more reps between lessons? Rent the ball machine and groove one shot at your own pace."
+    ],
+    "includes": [
+      "24-hour stringing service",
+      "Full tennis and golf pro shop",
+      "Ball machine rental"
     ],
     "pricingIds": [],
-    "cta": { "label": "See upcoming tournaments", "action": "/tournaments" },
+    "cta": {
+      "label": "Text Fred about stringing",
+      "action": "text"
+    },
     "image": {
       "variant": "clubhouse",
-      "alt": "Players gathered on the clubhouse porch after a Saturday round robin"
+      "alt": "The pro shop counter inside the clubhouse"
     },
-    "todo": "TODO(fred): the real site says the club offers events for social and competitive members, plus leagues. Which leagues actually run, and on which nights? Placeholder until confirmed."
+    "todo": "TODO(fred): from the services list on the current site (24-hour stringing service, full pro shop services, ball machine rental) and 'Tennis/Golf Pro-Shop' on the home page. Stringing and ball machine prices are not on the site, so none are shown."
   }
 ]

@@ -1,120 +1,205 @@
 [
   {
-    "id": "mon-adult-clinic",
+    "id": "mon-drop-in-am",
     "day": "Mon",
-    "start": "08:00",
-    "end": "09:30",
-    "activity": "Adult clinic",
-    "kind": "clinic",
-    "notes": "Levels 3.0–3.5. Drop in, $25.",
-    "todo": "TODO(fred): every row in this file is a placeholder weekly rhythm written to show how the schedule page works. Replace with the real weekly schedule (the current site shows it as an image)."
+    "start": "08:30",
+    "activity": "Organized drop-in play",
+    "kind": "open",
+    "notes": "Adults.",
+    "todo": "TODO(fred): every row in this file is from the 'DTC Fall Schedule 2026' flyer on the current site. See schedule.todo in site.json for what to confirm."
   },
   {
-    "id": "mon-junior-after-school",
+    "id": "mon-league-am",
     "day": "Mon",
-    "start": "16:00",
-    "end": "17:00",
-    "activity": "Junior after-school tennis",
-    "kind": "junior",
-    "notes": "Ages 8–12. Loaner racquets available."
-  },
-  {
-    "id": "mon-mens-league",
-    "day": "Mon",
-    "start": "18:00",
-    "end": "19:00",
-    "activity": "Men's doubles league",
-    "kind": "league",
-    "notes": "Under the lights."
-  },
-  {
-    "id": "tue-cardio",
-    "day": "Tue",
-    "start": "08:00",
-    "end": "09:00",
-    "activity": "Cardio tennis",
-    "kind": "clinic",
-    "notes": "All levels. Music on, lots of running."
-  },
-  {
-    "id": "tue-beginner-clinic",
-    "day": "Tue",
-    "start": "17:30",
-    "end": "19:00",
-    "activity": "Beginner adult clinic",
-    "kind": "clinic",
-    "notes": "Never played? Start here. Racquets provided."
-  },
-  {
-    "id": "wed-ladies-clinic",
-    "day": "Wed",
-    "start": "08:00",
-    "end": "09:30",
-    "activity": "Women's clinic",
-    "kind": "clinic",
-    "notes": "Levels 3.0 and up."
-  },
-  {
-    "id": "wed-junior-development",
-    "day": "Wed",
-    "start": "16:00",
-    "end": "17:30",
-    "activity": "Junior development",
-    "kind": "junior",
-    "notes": "Ages 12–16. Match-play prep for school teams."
-  },
-  {
-    "id": "thu-drills",
-    "day": "Thu",
     "start": "09:00",
-    "end": "10:30",
-    "activity": "Drills and match play",
-    "kind": "clinic",
-    "notes": "Levels 3.5–4.0."
+    "activity": "Adult doubles league",
+    "kind": "league",
+    "notes": "Up to 3.5. Eight-week session, no partner needed."
   },
   {
-    "id": "thu-mixed-social",
-    "day": "Thu",
+    "id": "mon-league-pm",
+    "day": "Mon",
+    "start": "18:30",
+    "activity": "Adult doubles league",
+    "kind": "league",
+    "notes": "3.5 and up. Eight-week session, no partner needed."
+  },
+  {
+    "id": "mon-drop-in-pm",
+    "day": "Mon",
+    "start": "18:30",
+    "activity": "Organized drop-in play",
+    "kind": "open",
+    "notes": "Adults."
+  },
+  {
+    "id": "tue-munchkins",
+    "day": "Tue",
+    "start": "16:30",
+    "end": "17:00",
+    "activity": "Munchkins",
+    "kind": "junior",
+    "notes": "Ages 5 to 7."
+  },
+  {
+    "id": "tue-future-stars",
+    "day": "Tue",
+    "start": "17:00",
+    "end": "18:00",
+    "activity": "Future Stars",
+    "kind": "junior",
+    "notes": "Ages 8 to 13, beginner to intermediate."
+  },
+  {
+    "id": "tue-clinic",
+    "day": "Tue",
     "start": "18:00",
     "end": "19:00",
-    "activity": "Mixed doubles social",
-    "kind": "social",
-    "notes": "Bring a partner or we will pair you. Text to get on the list."
-  },
-  {
-    "id": "fri-adult-clinic",
-    "day": "Fri",
-    "start": "08:00",
-    "end": "09:30",
     "activity": "Adult clinic",
     "kind": "clinic",
-    "notes": "Levels 3.5–4.0. Drop in, $25."
+    "notes": "3.5 and up."
   },
   {
-    "id": "sat-red-ball",
+    "id": "tue-league-pm",
+    "day": "Tue",
+    "start": "18:30",
+    "activity": "Adult doubles league",
+    "kind": "league",
+    "notes": "Up to 3.0. Eight-week session, no partner needed."
+  },
+  {
+    "id": "tue-drop-in-pm",
+    "day": "Tue",
+    "start": "18:30",
+    "activity": "Organized drop-in play",
+    "kind": "open",
+    "notes": "Adults."
+  },
+  {
+    "id": "wed-drop-in-am",
+    "day": "Wed",
+    "start": "08:30",
+    "activity": "Organized drop-in play",
+    "kind": "open",
+    "notes": "Adults."
+  },
+  {
+    "id": "wed-clinic",
+    "day": "Wed",
+    "start": "09:00",
+    "end": "10:00",
+    "activity": "Adult clinic",
+    "kind": "clinic",
+    "notes": "Up to 3.5."
+  },
+  {
+    "id": "wed-players-club",
+    "day": "Wed",
+    "start": "17:00",
+    "end": "18:30",
+    "activity": "Players Club",
+    "kind": "junior",
+    "notes": "Ages 13 to 17, intermediate to advanced."
+  },
+  {
+    "id": "wed-league-pm",
+    "day": "Wed",
+    "start": "18:30",
+    "activity": "Adult doubles league",
+    "kind": "league",
+    "notes": "Up to 3.5. Eight-week session, no partner needed."
+  },
+  {
+    "id": "wed-drop-in-pm",
+    "day": "Wed",
+    "start": "18:30",
+    "activity": "Organized drop-in play",
+    "kind": "open",
+    "notes": "Adults."
+  },
+  {
+    "id": "thu-league-am",
+    "day": "Thu",
+    "start": "08:30",
+    "activity": "Adult doubles league",
+    "kind": "league",
+    "notes": "Up to 3.5. Eight-week session, no partner needed."
+  },
+  {
+    "id": "thu-future-stars",
+    "day": "Thu",
+    "start": "17:00",
+    "end": "18:00",
+    "activity": "Future Stars",
+    "kind": "junior",
+    "notes": "Ages 8 to 13, beginner to intermediate."
+  },
+  {
+    "id": "thu-singles-league",
+    "day": "Thu",
+    "start": "18:30",
+    "activity": "Men's singles league",
+    "kind": "league",
+    "notes": "Up to 3.5. Eight-week session."
+  },
+  {
+    "id": "fri-drop-in-am",
+    "day": "Fri",
+    "start": "08:30",
+    "activity": "Organized drop-in play",
+    "kind": "open",
+    "notes": "Adults."
+  },
+  {
+    "id": "fri-minions",
+    "day": "Fri",
+    "start": "10:30",
+    "end": "11:00",
+    "activity": "Minions",
+    "kind": "junior",
+    "notes": "Ages 3 to 5."
+  },
+  {
+    "id": "sat-drop-in-am",
+    "day": "Sat",
+    "start": "09:00",
+    "activity": "Organized drop-in play",
+    "kind": "open",
+    "notes": "Adults."
+  },
+  {
+    "id": "sat-clinic",
     "day": "Sat",
     "start": "09:00",
     "end": "10:00",
-    "activity": "Red ball juniors",
-    "kind": "junior",
-    "notes": "Ages 5–8. Parents welcome courtside."
+    "activity": "Adult clinic",
+    "kind": "clinic",
+    "notes": "Up to 3.5."
   },
   {
-    "id": "sat-round-robin",
+    "id": "sat-players-club",
     "day": "Sat",
     "start": "10:00",
-    "end": "12:00",
-    "activity": "Saturday round robin",
-    "kind": "social",
-    "notes": "All levels. The best way to meet people to play with."
+    "end": "11:30",
+    "activity": "Players Club",
+    "kind": "junior",
+    "notes": "Ages 13 to 17, intermediate to advanced."
   },
   {
-    "id": "sun-open-play",
+    "id": "sun-drop-in-am",
+    "day": "Sun",
+    "start": "09:00",
+    "activity": "Organized drop-in play",
+    "kind": "open",
+    "notes": "Adults."
+  },
+  {
+    "id": "sun-junior-league",
     "day": "Sun",
     "start": "15:00",
     "end": "17:00",
-    "activity": "Open play",
-    "kind": "open",
-    "notes": "Show up and get in a game. Court time rates apply."
+    "activity": "Junior doubles league",
+    "kind": "junior",
+    "notes": "Ages 12 to 17. Eight-week session. Check with Fred before you come."
   }
 ]

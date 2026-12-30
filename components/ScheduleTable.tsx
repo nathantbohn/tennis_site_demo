@@ -8,7 +8,7 @@ export const KIND_META: Record<ScheduleKind, { label: string; dot: string }> = {
   junior: { label: "Juniors", dot: "bg-cream-100 ring-1 ring-slate-500/30" },
   league: { label: "League", dot: "bg-slate-800" },
   social: { label: "Social play", dot: "bg-aqua-200 ring-1 ring-slate-500/30" },
-  open: { label: "Open play", dot: "bg-slate-400 ring-1 ring-ink/20" },
+  open: { label: "Drop-in play", dot: "bg-slate-400 ring-1 ring-ink/20" },
 };
 
 function KindDot({ kind }: { kind: ScheduleKind }) {
@@ -105,10 +105,11 @@ export function ScheduleDaySection({ group }: { group: ScheduleDay }) {
   );
 }
 
-export function ScheduleLegend() {
+/** The key to the coloured dots. Lists only the kinds that are on the schedule. */
+export function ScheduleLegend({ kinds }: { kinds: ScheduleKind[] }) {
   return (
     <ul className="flex flex-wrap gap-x-5 gap-y-2 text-base text-ink-muted" aria-label="Legend">
-      {(Object.keys(KIND_META) as ScheduleKind[]).map((kind) => (
+      {(Object.keys(KIND_META) as ScheduleKind[]).filter((kind) => kinds.includes(kind)).map((kind) => (
         <li key={kind} className="flex items-center gap-2">
           <span aria-hidden="true" className={`inline-block h-2.5 w-2.5 rounded-full ${KIND_META[kind].dot}`} />
           {KIND_META[kind].label}

@@ -135,7 +135,12 @@ function validate(): void {
     }
   }
 
+  if (!site.hoursLabel) {
+    problems.push("site.hoursLabel is required (the short answer to 'when are you open?')");
+  }
+
   const pricingIds = new Set(pricing.map((p) => p.id));
+  if (pricingIds.size !== pricing.length) problems.push("pricing has a duplicate id");
   for (const s of services) {
     for (const id of s.pricingIds) {
       if (!pricingIds.has(id)) {
@@ -149,8 +154,11 @@ function validate(): void {
     if (!DAYS_OF_WEEK.includes(e.day)) {
       problems.push(`schedule "${e.id}" has unknown day "${e.day}"`);
     }
-    if (!time.test(e.start) || !time.test(e.end) || e.start >= e.end) {
-      problems.push(`schedule "${e.id}" needs HH:MM start before end`);
+    if (!time.test(e.start)) {
+      problems.push(`schedule "${e.id}" needs an HH:MM start time`);
+    }
+    if (e.end !== undefined && (!time.test(e.end) || e.start >= e.end)) {
+      problems.push(`schedule "${e.id}" needs its HH:MM end time after its start`);
     }
     if (scheduleIds.has(e.id)) problems.push(`duplicate schedule id "${e.id}"`);
     scheduleIds.add(e.id);

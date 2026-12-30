@@ -21,12 +21,17 @@ export function JsonLd({ site }: { site: SiteInfo }) {
       postalCode: site.address.zip,
       addressCountry: "US",
     },
-    openingHoursSpecification: site.hours.map((h) => ({
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: DAY_CODES,
-      opens: h.open,
-      closes: h.close,
-    })),
+    // Only when the club posts hours. One that is open by appointment has none to state.
+    ...(site.hours.length > 0
+      ? {
+          openingHoursSpecification: site.hours.map((h) => ({
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: DAY_CODES,
+            opens: h.open,
+            closes: h.close,
+          })),
+        }
+      : {}),
     sameAs: site.social.map((s) => s.url),
   };
   return (

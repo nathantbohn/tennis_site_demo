@@ -20,9 +20,11 @@ const CATEGORY_LABEL: Record<PricingCategory, string> = {
   lesson: "Lesson",
   clinic: "Clinic",
   program: "Program",
+  membership: "Membership",
 };
 
-const CATEGORY_ORDER: PricingCategory[] = ["pass", "court", "lesson", "clinic", "program"];
+// Membership rates are the longest group, so they go last on a phone.
+const CATEGORY_ORDER: PricingCategory[] = ["pass", "court", "lesson", "clinic", "program", "membership"];
 
 type FormValues = {
   name: string;
@@ -44,7 +46,7 @@ function fromItem(item: PriceItem): FormValues {
     category: item.category,
     price: String(item.price),
     unit: item.unit,
-    description: item.description,
+    description: item.description ?? "",
     visits: item.visits ? String(item.visits) : "",
     featured: Boolean(item.featured),
   };
@@ -53,7 +55,6 @@ function fromItem(item: PriceItem): FormValues {
 function validate(values: FormValues): string | null {
   if (!values.name.trim()) return "Enter a name.";
   if (!values.unit.trim()) return "Enter a unit, like \"per hour\".";
-  if (!values.description.trim()) return "Enter a short description.";
   const price = Number(values.price);
   if (!Number.isFinite(price) || price < 0) return "Enter a price of 0 or more.";
   return null;
@@ -159,7 +160,7 @@ function ItemForm({
 
       <div>
         <label htmlFor={`${uid}-description`} className={adminLabelClass}>
-          Description
+          Description (optional)
         </label>
         <input
           id={`${uid}-description`}
@@ -248,7 +249,7 @@ export function PricingEditor() {
               category: values.category,
               price: Math.round(Number(values.price)),
               unit: values.unit.trim(),
-              description: values.description.trim(),
+              description: values.description.trim() || undefined,
               visits: values.visits.trim() ? Number(values.visits) : undefined,
               featured: values.featured || undefined,
             });
@@ -285,7 +286,7 @@ export function PricingEditor() {
                       category: values.category,
                       price: Math.round(Number(values.price)),
                       unit: values.unit.trim(),
-                      description: values.description.trim(),
+                      description: values.description.trim() || undefined,
                       visits: values.visits.trim() ? Number(values.visits) : undefined,
                       featured: values.featured || undefined,
                     });
@@ -308,13 +309,15 @@ export function PricingEditor() {
                         <span className="font-display font-medium text-slate-800">{formatPrice(item.price)}</span>{" "}
                         <span className="text-ink-muted">{item.unit}</span>
                       </p>
-                      <p className="mt-1 text-base text-ink-muted">{item.description}</p>
+                      {item.description ? (
+                        <p className="mt-1 text-base text-ink-muted">{item.description}</p>
+                      ) : null}
                     </div>
                     <div className="flex shrink-0 gap-1.5">
                       <button
                         type="button"
                         onClick={() => setEditing(item.id)}
-                        aria-label={`Edit ${item.name}`}
+                        aria-label={`Edit ${item.name}, ${item.unit}`}
                         className={adminIconButtonClass}
                       >
                         <PencilIcon />
@@ -322,7 +325,7 @@ export function PricingEditor() {
                       <button
                         type="button"
                         onClick={() => deletePriceItem(item.id)}
-                        aria-label={`Delete ${item.name}`}
+                        aria-label={`Delete ${item.name}, ${item.unit}`}
                         className={adminIconButtonClass}
                       >
                         <TrashIcon />
