@@ -151,7 +151,7 @@ export default async function ContactPage() {
         <section
           id="book"
           aria-labelledby="book-heading"
-          className="on-dark scroll-mt-32 rounded-3xl bg-slate-800 p-6 text-white sm:p-10 md:scroll-mt-24 md:grid md:grid-cols-12 md:gap-10"
+          className="on-dark rounded-3xl bg-slate-800 p-6 text-white sm:p-10 md:grid md:grid-cols-12 md:gap-10"
         >
           <div className="md:col-span-7">
             <p className="text-sm font-semibold uppercase tracking-[0.16em] text-lime-300">Book a court</p>
@@ -193,7 +193,7 @@ export default async function ContactPage() {
 
       {/* About */}
       <Container className="mt-16 md:mt-24" as="section" aria-labelledby="about-heading">
-        <div id="about" className="scroll-mt-32 md:scroll-mt-24" />
+        <div id="about" />
         <div className="grid gap-10 md:grid-cols-12 md:gap-12">
           <div className="md:col-span-5">
             <Placeholder

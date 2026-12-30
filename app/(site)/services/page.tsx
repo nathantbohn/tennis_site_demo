@@ -99,7 +99,7 @@ export default async function ServicesPage() {
         <section
           id="membership"
           aria-labelledby="membership-title"
-          className="scroll-mt-32 bg-sage-100/60 py-14 md:scroll-mt-24 md:py-20"
+          className="bg-sage-100/60 py-14 md:py-20"
         >
           <Container className="md:grid md:grid-cols-12 md:gap-12">
             <div className="md:col-span-5">
