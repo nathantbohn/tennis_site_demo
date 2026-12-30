@@ -13,15 +13,18 @@ import postsJson from "@/data/posts.json";
 import tournamentsJson from "@/data/tournaments.json";
 import {
   DAYS_OF_WEEK,
-  type DayOfWeek,
   type Post,
   type PriceItem,
+  type Reviewable,
   type ScheduleEntry,
   type Service,
   type SiteInfo,
   type Tournament,
 } from "@/data/types";
+import { fingerprint } from "@/lib/fingerprint";
 import { todayInClubTimeZone } from "@/lib/format";
+import type { ContentVersions } from "@/lib/preview-edits";
+import { groupScheduleByDay, sortSchedule, type ScheduleDay } from "@/lib/schedule";
 import {
   sampleDatesWrittenFor,
   sampleShiftDays,
@@ -29,12 +32,25 @@ import {
   shiftTimestamp,
 } from "@/lib/sample-dates";
 
+/**
+ * Drops the `todo` review notes. Rows of these lists are handed to client
+ * components, so whatever is on them ends up in the page source; the notes
+ * are for whoever edits the JSON, not for visitors.
+ */
+function withoutNotes<Row extends Reviewable>(rows: Row[]): Row[] {
+  return rows.map((row) => {
+    const copy = { ...row };
+    delete copy.todo;
+    return copy;
+  });
+}
+
 const site = siteJson as SiteInfo;
 const services = servicesJson as Service[];
-const pricing = pricingJson as PriceItem[];
-const schedule = scheduleJson as ScheduleEntry[];
+const pricing = withoutNotes(pricingJson as PriceItem[]);
+const schedule = withoutNotes(scheduleJson as ScheduleEntry[]);
 const posts = postsJson as Post[];
-const tournaments = tournamentsJson as Tournament[];
+const tournaments = withoutNotes(tournamentsJson as Tournament[]);
 
 validate();
 
@@ -56,23 +72,25 @@ export async function getPriceItems(ids: string[]): Promise<PriceItem[]> {
     .filter((item): item is PriceItem => Boolean(item));
 }
 
+/** Monday first, then by start time. */
 export async function getSchedule(): Promise<ScheduleEntry[]> {
-  return [...schedule].sort(
-    (a, b) =>
-      DAYS_OF_WEEK.indexOf(a.day) - DAYS_OF_WEEK.indexOf(b.day) ||
-      a.start.localeCompare(b.start),
-  );
+  return sortSchedule(schedule);
 }
 
-export type ScheduleDay = { day: DayOfWeek; entries: ScheduleEntry[] };
+export type { ScheduleDay };
 
 /** Schedule grouped by day, Monday first. Days with nothing on are omitted. */
 export async function getScheduleByDay(): Promise<ScheduleDay[]> {
-  const sorted = await getSchedule();
-  return DAYS_OF_WEEK.map((day) => ({
-    day,
-    entries: sorted.filter((entry) => entry.day === day),
-  })).filter((group) => group.entries.length > 0);
+  return groupScheduleByDay(schedule);
+}
+
+/**
+ * A fingerprint of the schedule and of the price list as the site has them.
+ * The admin preview saves its edits against these (lib/preview-edits.ts), so
+ * edits made before the data changed are not laid over the new data.
+ */
+export async function getContentVersions(): Promise<ContentVersions> {
+  return { schedule: fingerprint(schedule), pricing: fingerprint(pricing) };
 }
 
 /**

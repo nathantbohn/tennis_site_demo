@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { BallMark, CheckIcon, PhoneIcon } from "@/components/Icons";
 
 /** The club's signature offer, styled like a punch card. */
-export function AcePass({ item, site }: { item: PriceItem; site: SiteInfo }) {
+export function AcePass({ item, site }: { item: PriceItem; site: Pick<SiteInfo, "shortName" | "phone"> }) {
   const visits = item.visits ?? 5;
   return (
     <article

@@ -39,7 +39,7 @@ h2 or a price figure. It also reports, per page, the share of characters under
 | Path            | What                                                                     |
 | --------------- | ------------------------------------------------------------------------ |
 | `app/`          | Routes (App Router): `/`, `/services`, `/schedule`, `/tournaments`, `/contact`, plus sitemap, robots, icons and the Open Graph image |
-| `components/`   | UI. Server components by default; only `NavLinks` and `TournamentForm` are client components |
+| `components/`   | UI. Server components by default. The client components are `NavLinks`, `TournamentForm`, the admin preview (`components/admin-preview/`) and its overlay (`components/preview/`) |
 | `data/`         | **All editable content**, as JSON, typed by `data/types.ts`              |
 | `lib/content.ts`| The only place that reads `/data`. Pages call `getSite()`, `getSchedule()` and friends |
 | `lib/notify.ts` | `notify(to, message, channel)`: the single exit for outbound messages. A silent stub in Phase 1 |
@@ -109,10 +109,29 @@ gradient block, and each block's `alt` text describes the shot to take later.
 The Hobby plan is fine for the Phase 1 preview. There are no secrets in Phase 1;
 `.env.example` lists every variable the app reads.
 
+## Admin preview
+
+`/admin-preview` is a UI-only mockup of the Phase 2 admin: schedule, pricing
+and tournament applications. It is not linked from the menu, is not indexed,
+and is connected to nothing. There is no login, no database, and nothing is
+sent anywhere.
+
+To show what editing will feel like, schedule and pricing edits made there
+are kept in the browser tab (`lib/preview-edits.ts`, in `sessionStorage`) and
+laid over the site's own data on the public pages by the `Live…` components
+in `components/preview/live.tsx`. Only that tab sees them, and a bar on the
+public pages says so. Closing the tab or pressing "Discard edits" brings the
+site's own data back, and a deploy that changes the data makes older edits
+lapse.
+
 ## Roadmap
 
 Phase 2 swaps the JSON files for Postgres via Prisma behind the same accessors
 in `lib/content.ts`, adds an owner login and a phone-friendly admin, and pulls
 the "Latest" section from Instagram. Phase 3 adds member court booking with
 SMS one-time codes. Page components are written so neither phase needs to
-touch them.
+touch them, with one exception: the admin preview's overlay goes when the
+real admin arrives. Each `<LiveX>` on a page goes back to its plain `<X>`,
+and `components/preview/`, `lib/preview-edits.ts`,
+`lib/preview-edits-context.tsx` and the provider in `app/layout.tsx` are
+deleted.

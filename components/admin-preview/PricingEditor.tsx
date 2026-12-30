@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState, type FormEvent } from "react";
 import type { PriceItem, PricingCategory } from "@/data/types";
 import { formatPrice } from "@/lib/format";
@@ -12,6 +13,7 @@ import {
   adminIconButtonClass,
   adminInputClass,
   adminLabelClass,
+  adminTextLinkClass,
 } from "@/components/admin-preview/adminStyles";
 
 const CATEGORY_LABEL: Record<PricingCategory, string> = {
@@ -228,7 +230,17 @@ export function PricingEditor() {
       <div className="flex items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold text-slate-800">Pricing</h1>
-          <p className="mt-1 text-base text-ink-muted">Add, edit or remove price list items.</p>
+          <p className="mt-1 text-base text-ink-muted">
+            Add, edit or remove prices, then see them on{" "}
+            <Link href="/#pricing" className={adminTextLinkClass}>
+              the home page
+            </Link>{" "}
+            and under{" "}
+            <Link href="/services#membership" className={adminTextLinkClass}>
+              membership rates
+            </Link>
+            .
+          </p>
         </div>
         {editing === null ? (
           <button type="button" onClick={() => setEditing("new")} className={buttonClass("primary", "md", "shrink-0")}>

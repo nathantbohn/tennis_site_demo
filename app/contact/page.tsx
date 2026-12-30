@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getPricing, getSite } from "@/lib/content";
-import { formatCount, formatList, formatPrice, formatTime } from "@/lib/format";
+import { formatCount, formatList, formatTime } from "@/lib/format";
 import { formatPhone, mailtoHref, smsHref, telHref } from "@/lib/phone";
 import { socialLinkLabel } from "@/lib/social";
 import { ButtonLink } from "@/components/ButtonLink";
@@ -8,6 +8,7 @@ import { Container } from "@/components/Container";
 import { EmailText } from "@/components/EmailText";
 import { CheckIcon, ExternalIcon, MailIcon, MessageIcon, PhoneIcon, PinIcon } from "@/components/Icons";
 import { Placeholder } from "@/components/Placeholder";
+import { LivePassFact } from "@/components/preview/live";
 import { SectionHeading } from "@/components/SectionHeading";
 
 export const metadata: Metadata = {
@@ -24,14 +25,12 @@ export default async function ContactPage() {
   const [site, pricing] = await Promise.all([getSite(), getPricing()]);
   const { address, owner, facility } = site;
   const hours = site.hours[0];
-  const pass = pricing.find((item) => item.featured);
+  const pass = pricing.find((item) => item.featured) ?? null;
   // What a first-time visitor needs to know before booking, straight from the data.
-  const bookFacts = [
+  const courtsFact =
     facility.courtCount && facility.surface
       ? `${formatCount(facility.courtCount)} ${facility.surface} courts${facility.lit ? ", lit for evening play" : ""}`
-      : null,
-    pass ? `${pass.name}: ${pass.unit} of court time for ${formatPrice(pass.price)}` : null,
-  ].filter((line): line is string => line !== null);
+      : null;
   const bookText = `Hi ${owner.firstName}, I'd like to book a court on ___ at ___.`;
 
   return (
@@ -164,12 +163,17 @@ export default async function ContactPage() {
               many players, and he will set it up.
             </p>
             <ul className="mt-5 space-y-2 text-base text-sage-100">
-              {bookFacts.map((line) => (
-                <li key={line} className="flex items-start gap-2.5">
+              {courtsFact ? (
+                <li className="flex items-start gap-2.5">
                   <CheckIcon className="mt-1 h-4 w-4 shrink-0 text-lime-500" />
-                  {line}
+                  {courtsFact}
                 </li>
-              ))}
+              ) : null}
+              <LivePassFact
+                pass={pass}
+                className="flex items-start gap-2.5"
+                icon={<CheckIcon className="mt-1 h-4 w-4 shrink-0 text-lime-500" />}
+              />
             </ul>
           </div>
           <div className="mt-8 flex flex-col gap-3 md:col-span-5 md:mt-0 md:justify-center">
