@@ -44,7 +44,7 @@ export default async function TournamentsPage() {
         <h2 className="sr-only">Upcoming tournaments</h2>
         <ol className="divide-y divide-slate-500/20 border-y border-slate-500/20">
           {tournaments.map((t) => (
-            <li key={t.id} id={t.id} className="scroll-mt-32 py-8 md:grid md:grid-cols-12 md:gap-10 md:py-10">
+            <li key={t.id} id={t.id} className="py-8 md:grid md:grid-cols-12 md:gap-10 md:py-10">
               <div className="md:col-span-4">
                 <p className="text-base font-semibold uppercase tracking-[0.1em] text-slate-800">
                   {formatDateRange(t.startDate, t.endDate)}
@@ -87,7 +87,7 @@ export default async function TournamentsPage() {
               title="Put your name in"
               lede={`Takes about a minute. ${site.owner.firstName} confirms every entry personally by text, usually the same day.`}
             />
-            <div id="apply" className="scroll-mt-32 md:scroll-mt-24" />
+            <div id="apply" />
           </div>
           <div className="mt-8 md:col-span-7 md:mt-0">
             <TournamentForm

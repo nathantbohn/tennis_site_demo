@@ -44,7 +44,7 @@ export function ScheduleDaySection({ group, changed }: { group: ScheduleDay; cha
   // Court assignments are optional; with none on this day, drop the column.
   const showCourt = group.entries.some((entry) => Boolean(entry.court));
   return (
-    <section aria-labelledby={headingId} className="scroll-mt-32 md:scroll-mt-24" id={group.day.toLowerCase()}>
+    <section aria-labelledby={headingId} id={group.day.toLowerCase()}>
       <div className="flex items-baseline justify-between gap-4 border-b-2 border-slate-800 pb-2">
         <h2 id={headingId} className="text-3xl font-semibold tracking-tight text-slate-800">
           {label}

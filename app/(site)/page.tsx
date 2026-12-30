@@ -68,7 +68,7 @@ export default async function HomePage() {
                   Prefer to text?{" "}
                   <a
                     href={smsHref(site.phone)}
-                    className="font-medium text-ink underline decoration-aqua-200 underline-offset-4 hover:decoration-slate-800"
+                    className="py-3 font-medium text-ink underline decoration-aqua-200 underline-offset-4 hover:decoration-slate-800"
                   >
                     Send a message
                   </a>

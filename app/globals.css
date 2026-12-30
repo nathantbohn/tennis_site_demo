@@ -69,7 +69,12 @@
 @layer base {
   html {
     color-scheme: light;
-    /* Keep anchored sections clear of the sticky header. */
+    /*
+      Keep anchored sections clear of the sticky header: two rows (about
+      105px) below lg, one row (65px) from lg. This is the only offset;
+      targets carry no scroll margin of their own, so every anchor lands the
+      same 15 to 23px under the header.
+    */
     scroll-padding-top: 7.5rem;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -77,7 +82,7 @@
       scroll-behavior: smooth;
     }
   }
-  @media (min-width: 48rem) {
+  @media (min-width: 64rem) {
     html {
       scroll-padding-top: 5.5rem;
     }

@@ -19,7 +19,7 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
       <Container className="grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-8">
         <div>
           <p className="flex items-center gap-2.5">
-            <Image src={logo} alt="" className="h-10 w-10" />
+            <Image src={logo} alt="" sizes="40px" className="h-10 w-10" />
             <span className="text-2xl font-semibold text-white">{site.name}</span>
           </p>
           <p className="mt-3 text-lg font-semibold text-lime-300">{site.tagline}.</p>

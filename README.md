@@ -100,11 +100,15 @@ gradient block, and each block's `alt` text describes the shot to take later.
 ## Deploying to Vercel
 
 1. Import the repository in Vercel. The Next.js preset is detected automatically; no build settings are needed.
-2. Add the environment variable `NEXT_PUBLIC_SITE_URL` with the deployment's URL
-   (for example `https://deland-tennis.vercel.app`). It is used for Open Graph
-   URLs, the sitemap and robots.txt. Without it, links fall back to the club's
-   domain from `data/site.json`.
+2. No environment variables are needed on Vercel. The site reads its own
+   address from `VERCEL_PROJECT_PRODUCTION_URL`, which Vercel sets, and uses it
+   for Open Graph URLs, the sitemap and robots.txt. Set `NEXT_PUBLIC_SITE_URL`
+   only on another host, or to override that (see `.env.example`).
 3. Every push to a branch gets a preview URL; `main` deploys to production.
+   Preview URLs sit behind a Vercel login, so share the production URL.
+4. Search engines are told "noindex" until the production address is the
+   club's own domain (`url` in `data/site.json`). Nothing needs switching at
+   launch; see `lib/site-url.ts`.
 
 The Hobby plan is fine for the Phase 1 preview. There are no secrets in Phase 1;
 `.env.example` lists every variable the app reads.
