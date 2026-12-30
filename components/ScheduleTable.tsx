@@ -61,7 +61,7 @@ export function ScheduleDaySection({ group, changed }: { group: ScheduleDay; cha
             <th scope="col" className="w-36 py-3 pr-4 font-semibold">
               Time
             </th>
-            <th scope="col" className="py-3 pr-4 font-semibold">
+            <th scope="col" className={`py-3 pr-4 font-semibold ${showCourt ? "" : "w-[36%]"}`}>
               Activity
             </th>
             {showCourt ? (
@@ -87,10 +87,15 @@ export function ScheduleDaySection({ group, changed }: { group: ScheduleDay; cha
                 {formatTimeRange(entry.start, entry.end)}
               </td>
               <td className="py-3.5 pr-4">
-                <span className="flex flex-wrap items-center gap-2 font-medium">
-                  <KindDot kind={entry.kind} />
-                  {entry.activity}
-                  {changed?.has(entry.id) ? <EditedTag /> : null}
+                {/* The dot holds the first line; a long name wraps beside it, not under it. */}
+                <span className="flex items-start gap-2 font-medium">
+                  <span className="flex h-6 shrink-0 items-center">
+                    <KindDot kind={entry.kind} />
+                  </span>
+                  <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+                    {entry.activity}
+                    {changed?.has(entry.id) ? <EditedTag /> : null}
+                  </span>
                 </span>
               </td>
               {showCourt ? <td className="py-3.5 pr-4">{entry.court}</td> : null}
@@ -117,8 +122,10 @@ export function ScheduleDaySection({ group, changed }: { group: ScheduleDay; cha
               ) : null}
               {changed?.has(entry.id) ? <EditedTag /> : null}
             </p>
-            <p className="mt-1 flex items-center gap-2 text-lg font-medium leading-snug">
-              <KindDot kind={entry.kind} />
+            <p className="mt-1 flex items-start gap-2 text-lg font-medium leading-snug">
+              <span className="flex h-[1.375em] shrink-0 items-center">
+                <KindDot kind={entry.kind} />
+              </span>
               {entry.activity}
             </p>
             {entry.notes ? <p className="mt-1 text-base text-ink-muted">{entry.notes}</p> : null}

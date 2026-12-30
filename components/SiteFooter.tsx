@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { SiteInfo } from "@/data/types";
-import { formatTime } from "@/lib/format";
+import { formatTime, todayInClubTimeZone } from "@/lib/format";
 import { formatPhone, mailtoHref, smsHref, telHref } from "@/lib/phone";
 import { socialLinkLabel } from "@/lib/social";
 import { Container } from "@/components/Container";
+import { CurrentYear } from "@/components/CurrentYear";
 import { EmailText } from "@/components/EmailText";
 import { ExternalIcon } from "@/components/Icons";
 import logo from "@/public/logo.png";
@@ -16,7 +17,7 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
   const { address } = site;
   return (
     <footer className="on-dark mt-20 bg-slate-800 text-sage-100">
-      <Container className="grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-8">
+      <Container className="grid gap-10 py-14 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <p className="flex items-center gap-2.5">
             <Image src={logo} alt="" sizes="40px" className="h-10 w-10" />
@@ -100,9 +101,10 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
         </div>
       </Container>
       <div className="border-t border-white/10">
-        <Container className="flex flex-col gap-1 py-5 text-base text-sage-100/80 sm:flex-row sm:justify-between">
+        <Container className="flex flex-col gap-1 py-5 text-base text-sage-100/80 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {site.name}, {address.city}, {address.state}.
+            © <CurrentYear fallback={todayInClubTimeZone().slice(0, 4)} /> {site.name}, {address.city},{" "}
+            {address.state}.
           </p>
           {/* Phase 2 turns this into the owner's sign-in. */}
           <Link

@@ -28,16 +28,18 @@ export function HomePricing({ pricing, club }: { pricing: PriceItem[]; club: Hom
   const lede = pass ? `Join for a season or a year, or start with the ${pass.name}.` : "Join for a season or a year.";
 
   return (
-    <Container className="md:grid md:grid-cols-12 md:gap-12">
-      <div className="md:col-span-5">
+    // Two columns from lg. On an upright tablet the pass card needs more than
+    // the 270px a five-twelfths column leaves it, so the block stacks there.
+    <Container className="lg:grid lg:grid-cols-12 lg:gap-12">
+      <div className="lg:col-span-5">
         <SectionHeading eyebrow="Rates" id="pricing-heading" title="Membership and rates" lede={lede} />
         {pass ? (
-          <div className="mt-8">
+          <div className="mt-8 max-w-md lg:max-w-none">
             <AcePass item={pass} site={club} />
           </div>
         ) : null}
       </div>
-      <div className="mt-12 md:col-span-7 md:mt-0 md:pt-2">
+      <div className="mt-12 max-w-2xl lg:col-span-7 lg:mt-0 lg:max-w-none lg:pt-2">
         <PriceList items={others} />
         {membership.lowest !== undefined ? (
           <section aria-labelledby="pricing-membership" className={others.length > 0 ? "mt-8" : ""}>
