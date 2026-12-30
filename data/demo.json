@@ -1,0 +1,4 @@
+{
+  "sampleDatesWrittenFor": "2026-12-28",
+  "todo": "TODO(fred): demo-only setting, not club content. The tournaments in tournaments.json and the posts in posts.json are samples, dated for the week of this Monday. While this date is set, the site moves those sample dates forward a whole week at a time, so the demo always shows upcoming events and recent posts. Remove \"sampleDatesWrittenFor\" once real events and posts replace the samples, and their dates will show exactly as written."
+}

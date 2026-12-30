@@ -22,6 +22,12 @@ import {
   type Tournament,
 } from "@/data/types";
 import { todayInClubTimeZone } from "@/lib/format";
+import {
+  sampleDatesWrittenFor,
+  sampleShiftDays,
+  shiftCalendarDate,
+  shiftTimestamp,
+} from "@/lib/sample-dates";
 
 const site = siteJson as SiteInfo;
 const services = servicesJson as Service[];
@@ -69,11 +75,34 @@ export async function getScheduleByDay(): Promise<ScheduleDay[]> {
   })).filter((group) => group.entries.length > 0);
 }
 
-/** Newest first. */
-export async function getLatestPosts(limit = 3): Promise<Post[]> {
-  return [...posts]
+/**
+ * Newest first. The posts are samples until the Instagram feed is wired in
+ * (Phase 2), so their dates roll forward with the calendar: see
+ * lib/sample-dates.ts.
+ */
+export async function getLatestPosts(limit = 3, now: Date = new Date()): Promise<Post[]> {
+  const shift = sampleShiftDays(now);
+  return posts
+    .map((post) => ({ ...post, publishedAt: shiftTimestamp(post.publishedAt, shift) }))
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
     .slice(0, limit);
+}
+
+/**
+ * Every tournament, soonest first, open or closed. The sample events' dates
+ * roll forward with the calendar (see lib/sample-dates.ts); real ones will
+ * come back exactly as stored.
+ */
+export async function getTournaments(now: Date = new Date()): Promise<Tournament[]> {
+  const shift = sampleShiftDays(now);
+  return tournaments
+    .map((t) => ({
+      ...t,
+      startDate: shiftCalendarDate(t.startDate, shift),
+      ...(t.endDate ? { endDate: shiftCalendarDate(t.endDate, shift) } : {}),
+      registrationCloses: shiftCalendarDate(t.registrationCloses, shift),
+    }))
+    .sort((a, b) => a.startDate.localeCompare(b.startDate));
 }
 
 /**
@@ -85,9 +114,7 @@ export async function getLatestPosts(limit = 3): Promise<Post[]> {
  */
 export async function getUpcomingTournaments(now: Date = new Date()): Promise<Tournament[]> {
   const today = todayInClubTimeZone(now);
-  return tournaments
-    .filter((t) => t.registrationCloses >= today)
-    .sort((a, b) => a.startDate.localeCompare(b.startDate));
+  return (await getTournaments(now)).filter((t) => t.registrationCloses >= today);
 }
 
 /**
@@ -148,6 +175,10 @@ function validate(): void {
     if (t.divisions.length === 0) {
       problems.push(`tournament "${t.id}" needs at least one division`);
     }
+  }
+
+  if (sampleDatesWrittenFor !== undefined && !date.test(sampleDatesWrittenFor)) {
+    problems.push(`demo.sampleDatesWrittenFor must be YYYY-MM-DD (got "${sampleDatesWrittenFor}")`);
   }
 
   if (problems.length > 0) {

@@ -11,13 +11,12 @@
  * them here previews editing the actual content shape. Applications have
  * no real data to seed from (Phase 1 never stores a submitted application
  * — see lib/applications.ts), so lib/admin-preview/mockData.ts invents a
- * plausible set.
+ * plausible set, which the server layout dates and passes in.
  */
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import scheduleJson from "@/data/schedule.json";
 import pricingJson from "@/data/pricing.json";
 import type { PriceItem, ScheduleEntry } from "@/data/types";
-import { mockApplications } from "@/lib/admin-preview/mockData";
 import type { AdminApplication, ApplicationStatus } from "@/lib/admin-preview/types";
 
 function makeId(prefix: string): string {
@@ -44,7 +43,13 @@ type AdminPreviewContextValue = {
 
 const AdminPreviewContext = createContext<AdminPreviewContextValue | null>(null);
 
-export function AdminPreviewProvider({ children }: { children: ReactNode }) {
+export function AdminPreviewProvider({
+  children,
+  initialApplications,
+}: {
+  children: ReactNode;
+  initialApplications: AdminApplication[];
+}) {
   const [schedule, setSchedule] = useState<ScheduleEntry[]>(() =>
     (scheduleJson as ScheduleEntry[]).map((entry) => ({ ...entry })),
   );
@@ -52,7 +57,7 @@ export function AdminPreviewProvider({ children }: { children: ReactNode }) {
     (pricingJson as PriceItem[]).map((item) => ({ ...item })),
   );
   const [applications, setApplications] = useState<AdminApplication[]>(() =>
-    mockApplications.map((application) => ({ ...application })),
+    initialApplications.map((application) => ({ ...application })),
   );
 
   const value = useMemo<AdminPreviewContextValue>(

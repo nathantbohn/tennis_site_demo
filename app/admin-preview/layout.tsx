@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { AdminPreviewShell } from "@/components/admin-preview/AdminPreviewShell";
+import { getMockApplications } from "@/lib/admin-preview/mockData";
+import { sampleShiftDays } from "@/lib/sample-dates";
 
 /**
  * A UI-only preview of the Phase 2 admin (schedule, pricing, tournament
@@ -16,6 +18,13 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+// The sample applications carry dates that roll forward with the calendar
+// (see lib/sample-dates.ts). They are worked out here, on the server, and
+// handed down, so the first render in the browser matches the server's.
+// Re-render at most hourly so those dates do not freeze at build time.
+export const revalidate = 3600;
+
 export default function AdminPreviewLayout({ children }: { children: ReactNode }) {
-  return <AdminPreviewShell>{children}</AdminPreviewShell>;
+  const applications = getMockApplications(sampleShiftDays());
+  return <AdminPreviewShell initialApplications={applications}>{children}</AdminPreviewShell>;
 }

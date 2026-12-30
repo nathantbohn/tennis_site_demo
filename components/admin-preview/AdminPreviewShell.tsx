@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { AdminPreviewProvider } from "@/lib/admin-preview/store";
+import type { AdminApplication } from "@/lib/admin-preview/types";
 
 const TABS = [
   { href: "/admin-preview/schedule", label: "Schedule" },
@@ -57,9 +58,16 @@ function PreviewBanner() {
  * white tab bar — to read clearly as a separate admin surface rather than
  * another public page.
  */
-export function AdminPreviewShell({ children }: { children: ReactNode }) {
+export function AdminPreviewShell({
+  children,
+  initialApplications,
+}: {
+  children: ReactNode;
+  /** The sample applications, dated on the server (see app/admin-preview/layout.tsx). */
+  initialApplications: AdminApplication[];
+}) {
   return (
-    <AdminPreviewProvider>
+    <AdminPreviewProvider initialApplications={initialApplications}>
       <div className="min-h-[60vh] bg-sage-100">
         <PreviewBanner />
         <AdminTabs />
