@@ -6,7 +6,8 @@ import { ExternalIcon } from "@/components/Icons";
 import { Placeholder } from "@/components/Placeholder";
 import { SectionHeading } from "@/components/SectionHeading";
 
-const aspects = ["aspect-[4/5]", "aspect-square", "aspect-[4/5]"];
+// Shallower on a phone, where three tall tiles in a row push the rest of Home down.
+const aspects = ["aspect-[4/3] sm:aspect-[4/5]", "aspect-[4/3] sm:aspect-square", "aspect-[4/3] sm:aspect-[4/5]"];
 
 /**
  * "Latest" from the club. Phase 1 renders sample posts from /data; Phase 2
@@ -22,7 +23,7 @@ const aspects = ["aspect-[4/5]", "aspect-square", "aspect-[4/5]"];
 export function LatestPosts({ posts, site }: { posts: Post[]; site: SiteInfo }) {
   const follow = site.social[0];
   return (
-    <section aria-labelledby="latest-heading" className="py-16 md:py-24">
+    <section aria-labelledby="latest-heading" className="py-14 md:py-24">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <SectionHeading eyebrow="Latest" id="latest-heading" title="Latest from the club" />
@@ -45,11 +46,14 @@ export function LatestPosts({ posts, site }: { posts: Post[]; site: SiteInfo }) 
           sm breakpoint, where overflow-x-auto is active; at sm and up the
           layout is a non-scrolling grid, so the extra tab stop there is a
           harmless no-op rather than a real keyboard trap.
+
+          scroll-px-4 matches the strip's own padding. Without it the snap
+          pulls the first card flush against the edge of the screen.
         */}
         <ul
           tabIndex={0}
           aria-label="Latest posts, scroll for more"
-          className="-mx-4 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0"
+          className="-mx-4 mt-8 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0"
         >
           {posts.map((post, i) => (
             <li key={post.id} className="w-[76%] shrink-0 snap-start sm:w-auto">
