@@ -178,6 +178,12 @@ function validate(): void {
         problems.push(`service "${s.id}" points at unknown pricing id "${id}"`);
       }
     }
+    if (s.options?.some((o) => !o.name.trim() || !o.detail.trim())) {
+      problems.push(`service "${s.id}" has an option without a name or a detail`);
+    }
+    if (s.description.length === 0 && !s.options?.length && s.includes.length === 0) {
+      problems.push(`service "${s.id}" has nothing to say: give it a description, options or includes`);
+    }
   }
 
   const scheduleIds = new Set<string>();

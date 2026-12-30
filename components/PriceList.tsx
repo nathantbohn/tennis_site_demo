@@ -1,5 +1,5 @@
 import type { PriceItem, PricingCategory } from "@/data/types";
-import { formatPrice } from "@/lib/format";
+import { PriceRow } from "@/components/PriceRow";
 
 const GROUPS: { category: PricingCategory; label: string }[] = [
   { category: "court", label: "Court time" },
@@ -26,24 +26,7 @@ export function PriceList({ items }: { items: PriceItem[] }) {
             <ul className="mt-3 divide-y divide-slate-500/20">
               {rows.map((item) => (
                 <li key={item.id} className="py-3.5">
-                  {/*
-                    Below 400px the name sits on its own line with "price + unit"
-                    under it and no dotted leader, so neither has to squeeze the
-                    other. From 400px up it is the menu-style row with a leader.
-                  */}
-                  <p className="flex flex-col min-[400px]:flex-row min-[400px]:items-baseline min-[400px]:gap-2">
-                    <span className="font-medium">{item.name}</span>
-                    <span
-                      aria-hidden="true"
-                      className="leader hidden h-[1em] min-w-6 flex-1 text-slate-500/40 min-[400px]:block"
-                    />
-                    <span className="min-[400px]:whitespace-nowrap min-[400px]:text-right">
-                      <span className="font-display text-xl font-medium text-slate-800">
-                        {formatPrice(item.price)}
-                      </span>
-                      <span className="ml-1.5 text-base text-ink-muted">{item.unit}</span>
-                    </span>
-                  </p>
+                  <PriceRow item={item} />
                   {item.description ? (
                     <p className="mt-1 text-base leading-relaxed text-ink-muted">{item.description}</p>
                   ) : null}

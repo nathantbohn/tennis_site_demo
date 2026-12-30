@@ -197,15 +197,33 @@ export type SiteInfo = Reviewable & {
   };
 };
 
+/** One of the separate things a service is made of: an age group, or something on offer. */
+export type ServiceOption = {
+  name: string;
+  /** A few words: who it is for, or what you get. */
+  detail: string;
+};
+
+/**
+ * A service says its piece with whichever of these it needs: paragraphs,
+ * a short table of `options`, a list of `includes`, prices. The Services
+ * page lays out what is there, so the sections do not all look alike.
+ */
 export type Service = Reviewable & {
   id: string;
   name: string;
   /** One line under the name. */
   tagline: string;
-  /** Who it is for. */
-  audience: string;
+  /** Who it is for. Leave it out when the tagline already says. */
+  audience?: string;
+  /** Paragraphs. Keep them to what `options` and `includes` do not say. */
   description: string[];
-  /** Bullet points: what is included / what to expect. */
+  /**
+   * The separate choices within the service, such as the age groups of a
+   * junior program. Shown as a short table, ahead of the description.
+   */
+  options?: ServiceOption[];
+  /** Bullet points: what else is included. May be empty. */
   includes: string[];
   /** Ids into pricing[] that apply to this service. */
   pricingIds: string[];
@@ -214,6 +232,10 @@ export type Service = Reviewable & {
     /** "call" | "text" | "email" → resolved against site data; otherwise an href. */
     action: "call" | "text" | "email" | string;
   };
+  /**
+   * The photo planned for this service. The Services page shows nothing in
+   * its place until there is one: a drawing per section read as filler.
+   */
   image: PlaceholderImage;
 };
 

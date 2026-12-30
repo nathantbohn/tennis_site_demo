@@ -54,7 +54,9 @@ Everything the club might want to change is in `/data`:
   for a club that is open by appointment), social links, owner bio, hero copy,
   facility amenities, membership notes and benefits, the schedule's season
   and notes, and the area map's pin and labels (`areaMap`, see "The area map")
-- `services.json`: the Services page
+- `services.json`: the Services page. Each service shows whichever of these
+  it carries: paragraphs, a short table of `options` (age groups, the things
+  on offer), a list of `includes`, and its prices
 - `pricing.json`: prices, including the ACE PASS (`featured: true`). Items in
   the `membership` category are the membership rates: one item per plan and
   term (`name` "Single", `unit` "3 months"), which the site folds into one
