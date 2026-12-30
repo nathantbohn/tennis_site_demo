@@ -52,7 +52,14 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const site = await getSite();
   return (
-    <html lang="en" className={`${fraunces.variable} ${dmSans.variable} h-full`}>
+    // data-scroll-behavior tells Next that globals.css turns on smooth
+    // scrolling, so it switches it off while it moves to the top of a new
+    // page. Without it a menu tap can leave the next page scrolled part-way.
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${fraunces.variable} ${dmSans.variable} h-full`}
+    >
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
