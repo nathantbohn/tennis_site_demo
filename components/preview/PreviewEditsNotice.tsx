@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { clearPreviewEdits } from "@/lib/preview-edits";
 import { useEditedPricing, useEditedSchedule } from "@/lib/preview-edits-context";
 
@@ -11,14 +10,14 @@ const actionClass =
 /**
  * Shown on the public pages while this tab holds admin preview edits, so it
  * is always clear that what is on screen is a preview only this tab can see,
- * and there is a way back to the admin and a way to discard the edits. The
- * admin preview has its own banner, so this stays out of it.
+ * and there is a way back to the admin and a way to discard the edits. It is
+ * part of the public frame only (components/SiteFrame.tsx); the admin
+ * preview has its own banner.
  */
 export function PreviewEditsNotice() {
-  const pathname = usePathname();
   const schedule = useEditedSchedule();
   const pricing = useEditedPricing();
-  if (pathname.startsWith("/admin-preview") || (!schedule && !pricing)) return null;
+  if (!schedule && !pricing) return null;
   const adminHref = schedule ? "/admin-preview/schedule" : "/admin-preview/pricing";
   return (
     <div role="status" className="on-dark bg-slate-900 text-cream-100">

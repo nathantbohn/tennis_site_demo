@@ -7,11 +7,11 @@ import { DAY_LABELS, formatTimeRange } from "@/lib/format";
 import { useAdminPreview } from "@/lib/admin-preview/store";
 import { buttonClass } from "@/components/ButtonLink";
 import { KIND_META } from "@/components/ScheduleTable";
-import { PencilIcon, PlusIcon, TrashIcon } from "@/components/Icons";
+import { ArrowIcon, PlusIcon } from "@/components/Icons";
+import { RemoveConfirm, RowActions } from "@/components/admin-preview/RowActions";
 import {
   adminCardClass,
   adminFormCardClass,
-  adminIconButtonClass,
   adminInputClass,
   adminLabelClass,
   adminTextLinkClass,
@@ -204,6 +204,8 @@ function RowForm({
 export function ScheduleEditor() {
   const { schedule, addScheduleEntry, updateScheduleEntry, deleteScheduleEntry } = useAdminPreview();
   const [editing, setEditing] = useState<"new" | string | null>(null);
+  // The row waiting on "Remove" / "Keep it".
+  const [removing, setRemoving] = useState<string | null>(null);
 
   const groups = DAYS_OF_WEEK.map((day) => ({
     day,
@@ -215,13 +217,11 @@ export function ScheduleEditor() {
       <div className="flex items-start justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold text-slate-800">Schedule</h1>
-          <p className="mt-1 text-base text-ink-muted">
-            Add, edit or remove rows, then{" "}
-            <Link href="/schedule" className={adminTextLinkClass}>
-              see the public schedule
-            </Link>
-            .
-          </p>
+          <p className="mt-1 text-base text-ink-muted">Add, edit or remove rows.</p>
+          <Link href="/schedule" className={adminTextLinkClass}>
+            See the public schedule
+            <ArrowIcon />
+          </Link>
         </div>
         {editing === null ? (
           <button type="button" onClick={() => setEditing("new")} className={buttonClass("primary", "md", "shrink-0")}>
@@ -274,6 +274,17 @@ export function ScheduleEditor() {
                     setEditing(null);
                   }}
                 />
+              ) : removing === entry.id ? (
+                <RemoveConfirm
+                  key={entry.id}
+                  question="Remove this session?"
+                  detail={`${entry.activity}, ${DAY_LABELS[entry.day]} ${formatTimeRange(entry.start, entry.end)}`}
+                  onConfirm={() => {
+                    deleteScheduleEntry(entry.id);
+                    setRemoving(null);
+                  }}
+                  onCancel={() => setRemoving(null)}
+                />
               ) : (
                 <article key={entry.id} className={adminCardClass}>
                   <div className="flex items-start justify-between gap-3">
@@ -286,28 +297,18 @@ export function ScheduleEditor() {
                         />
                         <span className="font-normal text-ink-muted">{KIND_META[entry.kind].label}</span>
                       </p>
-                      <p className="mt-0.5 truncate text-base font-medium">{entry.activity}</p>
+                      <p className="mt-0.5 text-base font-medium">{entry.activity}</p>
                       {entry.court ? <p className="text-base text-ink-muted">{entry.court}</p> : null}
                       {entry.notes ? <p className="mt-1 text-base text-ink-muted">{entry.notes}</p> : null}
                     </div>
-                    <div className="flex shrink-0 gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => setEditing(entry.id)}
-                        aria-label={`Edit ${entry.activity}`}
-                        className={adminIconButtonClass}
-                      >
-                        <PencilIcon />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => deleteScheduleEntry(entry.id)}
-                        aria-label={`Delete ${entry.activity}`}
-                        className={adminIconButtonClass}
-                      >
-                        <TrashIcon />
-                      </button>
-                    </div>
+                    <RowActions
+                      label={`${entry.activity}, ${DAY_LABELS[entry.day]} ${formatTimeRange(entry.start, entry.end)}`}
+                      onEdit={() => {
+                        setRemoving(null);
+                        setEditing(entry.id);
+                      }}
+                      onRemove={() => setRemoving(entry.id)}
+                    />
                   </div>
                 </article>
               ),

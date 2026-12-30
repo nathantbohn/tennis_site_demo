@@ -18,7 +18,7 @@
  * reset on reload.
  */
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
-import type { DayOfWeek, PriceItem, PricingCategory, ScheduleEntry } from "@/data/types";
+import type { PriceItem, PricingCategory, ScheduleEntry } from "@/data/types";
 import type { AdminApplication, ApplicationStatus } from "@/lib/admin-preview/types";
 import { clearPreviewEdits, savePricingEdits, saveScheduleEdits } from "@/lib/preview-edits";
 import { useEditedPricing, useEditedSchedule, usePreviewVersions } from "@/lib/preview-edits-context";
@@ -30,13 +30,18 @@ function makeId(prefix: string): string {
   return `${prefix}-${Date.now().toString(36)}`;
 }
 
-/** Confirmation of the latest change, with where to see it on the public site. */
+/**
+ * Confirmation of the latest change. A save or an add says where to see it
+ * on the public site; a removal offers to undo it instead.
+ */
 export type SavedNotice = {
   /** New on every change, so the same message twice is still announced. */
   id: number;
   message: string;
-  href: string;
-  linkLabel: string;
+  /** Where the change shows on the public site. */
+  href?: string;
+  /** Puts back what the change removed. */
+  undo?: () => void;
 };
 
 type AdminPreviewContextValue = {
@@ -63,11 +68,6 @@ type AdminPreviewContextValue = {
 };
 
 const AdminPreviewContext = createContext<AdminPreviewContextValue | null>(null);
-
-/** Where a removed session used to be on the public site: that day on the schedule page. */
-function dayHref(day: DayOfWeek): string {
-  return `/schedule#${day.toLowerCase()}`;
-}
 
 /** One session on the public schedule page (see LiveSchedule in components/preview/live.tsx). */
 function sessionHref(id: string): string {
@@ -101,8 +101,8 @@ export function AdminPreviewProvider({
   );
   const [saved, setSaved] = useState<SavedNotice | null>(null);
 
-  const announce = useCallback((message: string, href: string) => {
-    setSaved((previous) => ({ id: (previous?.id ?? 0) + 1, message, href, linkLabel: "See it on the site" }));
+  const announce = useCallback((message: string, action: Pick<SavedNotice, "href" | "undo">) => {
+    setSaved((previous) => ({ id: (previous?.id ?? 0) + 1, message, ...action }));
   }, []);
   const dismissSaved = useCallback(() => setSaved(null), []);
   const discardEdits = useCallback(() => {
@@ -113,11 +113,11 @@ export function AdminPreviewProvider({
   const value = useMemo<AdminPreviewContextValue>(() => {
     const commitSchedule = (rows: ScheduleEntry[], message: string, href: string) => {
       saveScheduleEdits(versions.schedule, rows);
-      announce(message, href);
+      announce(message, { href });
     };
     const commitPricing = (rows: PriceItem[], message: string, category: PricingCategory) => {
       savePricingEdits(versions.pricing, rows);
-      announce(message, pricingHref(category));
+      announce(message, { href: pricingHref(category) });
     };
     return {
       schedule,
@@ -135,11 +135,18 @@ export function AdminPreviewProvider({
       deleteScheduleEntry: (id) => {
         const row = schedule.find((candidate) => candidate.id === id);
         if (!row) return;
-        commitSchedule(
+        // What the tab held before: its edited list, or null for "no edits yet".
+        const before = editedSchedule;
+        saveScheduleEdits(
+          versions.schedule,
           schedule.filter((candidate) => candidate.id !== id),
-          "Removed.",
-          dayHref(row.day),
         );
+        announce("Removed.", {
+          undo: () => {
+            saveScheduleEdits(versions.schedule, before);
+            announce("Put back.", { href: sessionHref(id) });
+          },
+        });
       },
 
       pricing,
@@ -155,11 +162,17 @@ export function AdminPreviewProvider({
       deletePriceItem: (id) => {
         const row = pricing.find((candidate) => candidate.id === id);
         if (!row) return;
-        commitPricing(
+        const before = editedPricing;
+        savePricingEdits(
+          versions.pricing,
           pricing.filter((candidate) => candidate.id !== id),
-          "Removed.",
-          row.category,
         );
+        announce("Removed.", {
+          undo: () => {
+            savePricingEdits(versions.pricing, before);
+            announce("Put back.", { href: pricingHref(row.category) });
+          },
+        });
       },
 
       applications,

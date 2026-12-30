@@ -85,6 +85,8 @@ async function routesFromBuild() {
   const manifest = JSON.parse(await readFile(path.join(ROOT, ".next/server/app-paths-manifest.json"), "utf8"));
   return Object.keys(manifest)
     .filter((key) => key.endsWith("/page") && !key.startsWith("/_global-error"))
+    // Route groups, like "(site)", are folders only: they are not in the URL.
+    .map((key) => key.replace(/\/\([^/)]+\)/g, ""))
     .map((key) => (key === "/page" ? "/" : key.slice(0, -"/page".length)))
     .sort();
 }

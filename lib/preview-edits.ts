@@ -90,12 +90,16 @@ export const previewEditsStore = {
   getServerSnapshot: (): PreviewEdits => NONE,
 };
 
-export function saveScheduleEdits(version: string, rows: ScheduleEntry[]): void {
-  write({ ...read(), schedule: { version, rows } });
+/** Saves the edited schedule. `null` drops the schedule edits and leaves the price edits alone. */
+export function saveScheduleEdits(version: string, rows: ScheduleEntry[] | null): void {
+  const { pricing } = read();
+  write({ ...(pricing ? { pricing } : {}), ...(rows ? { schedule: { version, rows } } : {}) });
 }
 
-export function savePricingEdits(version: string, rows: PriceItem[]): void {
-  write({ ...read(), pricing: { version, rows } });
+/** Saves the edited price list. `null` drops the price edits and leaves the schedule edits alone. */
+export function savePricingEdits(version: string, rows: PriceItem[] | null): void {
+  const { schedule } = read();
+  write({ ...(schedule ? { schedule } : {}), ...(rows ? { pricing: { version, rows } } : {}) });
 }
 
 export function clearPreviewEdits(): void {

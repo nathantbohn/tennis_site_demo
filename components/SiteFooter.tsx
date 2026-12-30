@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { SiteInfo } from "@/data/types";
 import { formatTime } from "@/lib/format";
 import { formatPhone, mailtoHref, smsHref, telHref } from "@/lib/phone";
@@ -101,11 +102,15 @@ export function SiteFooter({ site }: { site: SiteInfo }) {
       <div className="border-t border-white/10">
         <Container className="flex flex-col gap-1 py-5 text-base text-sage-100/80 sm:flex-row sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {site.name}.
+            © {new Date().getFullYear()} {site.name}, {address.city}, {address.state}.
           </p>
-          <p>
-            {address.city}, {address.state}
-          </p>
+          {/* Phase 2 turns this into the owner's sign-in. */}
+          <Link
+            href="/admin-preview"
+            className="inline-flex min-h-11 items-center underline decoration-sage-100/40 underline-offset-4 hover:text-white hover:decoration-white"
+          >
+            Site admin (preview)
+          </Link>
         </Container>
       </div>
     </footer>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { AdminPreviewShell } from "@/components/admin-preview/AdminPreviewShell";
 import { getMockApplications } from "@/lib/admin-preview/mockData";
-import { getPricing, getSchedule } from "@/lib/content";
+import { getPricing, getSchedule, getSite } from "@/lib/content";
 import { sampleShiftDays } from "@/lib/sample-dates";
 
 /**
@@ -27,10 +27,15 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 export default async function AdminPreviewLayout({ children }: { children: ReactNode }) {
-  const [schedule, pricing] = await Promise.all([getSchedule(), getPricing()]);
+  const [site, schedule, pricing] = await Promise.all([getSite(), getSchedule(), getPricing()]);
   const applications = getMockApplications(sampleShiftDays());
   return (
-    <AdminPreviewShell initialSchedule={schedule} initialPricing={pricing} initialApplications={applications}>
+    <AdminPreviewShell
+      clubName={site.name}
+      initialSchedule={schedule}
+      initialPricing={pricing}
+      initialApplications={applications}
+    >
       {children}
     </AdminPreviewShell>
   );

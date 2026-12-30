@@ -3,10 +3,6 @@ import type { ReactNode } from "react";
 import { DM_Sans, Fraunces } from "next/font/google";
 import { getContentVersions, getSite } from "@/lib/content";
 import { getSiteUrl, isLiveSite } from "@/lib/site-url";
-import { SiteHeader } from "@/components/SiteHeader";
-import { SiteFooter } from "@/components/SiteFooter";
-import { JsonLd } from "@/components/JsonLd";
-import { PreviewEditsNotice } from "@/components/preview/PreviewEditsNotice";
 import { PreviewEditsProvider } from "@/lib/preview-edits-context";
 import "./globals.css";
 
@@ -54,7 +50,7 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const [site, versions] = await Promise.all([getSite(), getContentVersions()]);
+  const versions = await getContentVersions();
   return (
     // data-scroll-behavior tells Next that globals.css turns on smooth
     // scrolling, so it switches it off while it moves to the top of a new
@@ -72,19 +68,15 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           Skip to content
         </a>
         {/*
-          Phase 1 only: lets the public pages show edits made in /admin-preview
-          in this browser tab (see lib/preview-edits.ts). It adds nothing for
-          anyone who has not edited something there.
+          The frame around the page (header, main, footer) comes from the
+          route's own layout: app/(site)/layout.tsx for the public pages,
+          app/admin-preview/layout.tsx for the admin preview.
+
+          The provider is Phase 1 only: it lets the public pages show edits
+          made in /admin-preview in this browser tab (lib/preview-edits.ts).
+          It adds nothing for anyone who has not edited something there.
         */}
-        <PreviewEditsProvider versions={versions}>
-          <SiteHeader site={site} />
-          <PreviewEditsNotice />
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          <SiteFooter site={site} />
-        </PreviewEditsProvider>
-        <JsonLd site={site} />
+        <PreviewEditsProvider versions={versions}>{children}</PreviewEditsProvider>
       </body>
     </html>
   );
